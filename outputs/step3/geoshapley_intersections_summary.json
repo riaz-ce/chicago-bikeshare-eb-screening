@@ -1,0 +1,40 @@
+{
+  "cv_deviance": {
+    "features_only": 0.4604441864396199,
+    "features+coordinates": 0.45245414722845484
+  },
+  "svc": {
+    "log_divvy": {
+      "p5": 0.08343325056045509,
+      "median": 0.11594035584477208,
+      "p95": 0.15267350227831572,
+      "share_positive": 1.0,
+      "gwr_bandwidth_neighbours": 126.0,
+      "bandwidth_at_floor": false
+    },
+    "log_aadt": {
+      "p5": 0.23377023220128923,
+      "median": 0.4620431784235326,
+      "p95": 0.7354428063433378,
+      "share_positive": 1.0,
+      "gwr_bandwidth_neighbours": 101.0,
+      "bandwidth_at_floor": false
+    },
+    "log_pois": {
+      "p5": 0.0524962884916043,
+      "median": 0.1546298004897424,
+      "p95": 0.19019278749700355,
+      "share_positive": 1.0,
+      "gwr_bandwidth_neighbours": 124.0,
+      "bandwidth_at_floor": false
+    },
+    "bus_stops_250ft": {
+      "p5": 0.07443509306566583,
+      "median": 0.10475558083137762,
+      "p95": 0.14782803916961465,
+      "share_positive": 1.0,
+      "gwr_bandwidth_neighbours": 101.0,
+      "bandwidth_at_floor": false
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[21:44:47] ===== segments
+[21:44:48]    95,914 sites, 2,654 crashes 2023-2025, 2.3% sites with >=1
+[21:44:49]    NB_full alpha=1.76, AIC base 19,350 -> full 18,723; bike-volume elasticity 0.149 (Divvy area 0.197)
+[21:44:49]    tuning XGBoost-Poisson (spatial CV)
+[21:46:12]    spatial CV NB_exposure  dev 0.1595  MAE 0.0488  top5% captures 42.7% of crashes
+[21:46:12]    spatial CV NB_full      dev 0.1528  MAE 0.0483  top5% captures 46.8% of crashes
+[21:46:12]    spatial CV XGB_poisson  dev 0.1488  MAE 0.0468  top5% captures 47.1% of crashes
+[21:46:13]    site consistency (top 5% ranked on 2023-24 -> share of 2025 crashes): raw_count_2023_24 48.0%, NB_prediction 46.9%, EB_estimate 48.7%, PSI_excess 23.1%, raw_count_per_mile 43.3%
+[21:46:14]    Moran's I of NB_full Pearson residuals: 0.011 (pseudo-p 0.01)
+[21:46:15] ===== intersections
+[21:46:16]    28,180 sites, 4,151 crashes 2023-2025, 10.8% sites with >=1
+[21:46:16]    NB_full alpha=0.73, AIC base 20,100 -> full 19,431; bike-volume elasticity 0.160 (Divvy area 0.193)
+[21:46:16]    tuning XGBoost-Poisson (spatial CV)
+[21:47:18]    spatial CV NB_exposure  dev 0.4923  MAE 0.2142  top5% captures 29.4% of crashes
+[21:47:18]    spatial CV NB_full      dev 0.4672  MAE 0.2077  top5% captures 29.7% of crashes
+[21:47:18]    spatial CV XGB_poisson  dev 0.4556  MAE 0.2037  top5% captures 30.4% of crashes
+[21:47:18]    site consistency (top 5% ranked on 2023-24 -> share of 2025 crashes): raw_count_2023_24 29.0%, NB_prediction 29.5%, EB_estimate 31.9%, PSI_excess 28.2%
+[21:47:18]    Moran's I of NB_full Pearson residuals: 0.039 (pseudo-p 0.01)

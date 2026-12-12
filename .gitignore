@@ -1,0 +1,22 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# raw, interim and processed data (public sources; rebuilt by scripts 01-05)
+data/
+
+# manuscript drafts and submission files (kept outside the code repository)
+outputs/manuscript/
+outputs/maps/
+outputs/*/maps/
+
+# large binary outputs
+*.parquet
+*.gpkg
+*.npz
+*.zip
+*.graphml
+*.png
+*.pdf

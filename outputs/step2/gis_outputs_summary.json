@@ -1,0 +1,9 @@
+{
+  "severity": {
+    "hexes_mapped": 292,
+    "corr_obs_pred": 0.3169667179712996
+  },
+  "screening": {
+    "jaccard_top10pct_count_vs_psi": 0.3798449612403101
+  }
+}

@@ -1,0 +1,199 @@
+"""Figures for the AAP revision (outputs/manuscript/AAP_revision/figures, 300 dpi, Times New Roman).
+
+Fig 1  design: historical cutoff, inputs available at the cutoff, matched rankings, holdout scoring
+Fig 2  study area: crashes 2018-2025 and routed 2023 Divvy exposure (pre-cutoff)
+Fig 3  capture curves: share of 2024-25 crashes captured vs screening budget (sites / network miles)
+Fig 4  paired contrasts at 1% and 5% budgets with 95% block-bootstrap intervals
+S1     exposure coverage by road class and sector, 2023 vs 2024-25
+All panels are drawn from outputs/step5 (17_historical_validation.py).
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import geopandas as gpd
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LogNorm
+from matplotlib.lines import Line2D
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+ROOT = Path(__file__).resolve().parents[1]
+GPKG = ROOT / "data/processed/chicago_bike_safety.gpkg"
+S5 = ROOT / "outputs/step5"
+OUT = ROOT / "outputs/manuscript/AAP_revision/figures"
+OUT.mkdir(parents=True, exist_ok=True)
+mpl.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "font.size": 8,
+                     "axes.titlesize": 9, "axes.titleweight": "bold", "savefig.dpi": 300, "savefig.bbox": "tight",
+                     "axes.spines.top": False, "axes.spines.right": False})
+INK, HOT = "#222222", "#c0392b"
+COL = {"count": "#8c8c8c", "eb_nodiv": "#6baed6", "eb_div": "#08519c", "spf_div": "#9e9ac8", "spf_nodiv": "#cbc9e2"}
+LAB = {"count": "Historical crashes (per mile on segments)", "eb_nodiv": "EB without Divvy",
+       "eb_div": "EB with Divvy", "spf_nodiv": "SPF without Divvy", "spf_div": "SPF with Divvy",
+       "composite_div": "EB with Divvy x KA share", "grid4000": "4,000 ft grid count"}
+
+
+def save(fig, name):
+    fig.savefig(OUT / f"{name}.png")
+    fig.savefig(OUT / f"{name}.pdf")
+    plt.close(fig)
+    print("wrote", name)
+
+
+def fig1():
+    fig, ax = plt.subplots(figsize=(7.4, 3.6))
+    ax.set_xlim(0, 100), ax.set_ylim(0, 60), ax.set_axis_off()
+
+    def box(x, y, w, h, head, lines, fc="white", ec="#555555", lw=0.9):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.2,rounding_size=1", fc=fc, ec=ec, lw=lw))
+        ax.text(x + w / 2, y + h - 1.6, head, ha="center", va="top", fontsize=7.6, fontweight="bold", color=INK)
+        for i, t in enumerate(lines):
+            ax.text(x + w / 2, y + h - 4.6 - 2.5 * i, t, ha="center", va="top", fontsize=6.5, color="#444444")
+
+    def arrow(a, b, color="#666666"):
+        ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=8, lw=0.8, color=color, shrinkA=0, shrinkB=0))
+
+    # timeline
+    ax.plot([4, 96], [55, 55], color="#999999", lw=1)
+    for x, t in [(4, "2018"), (68, "31 Dec 2023\ncutoff"), (96, "2025")]:
+        ax.plot([x, x], [54, 56], color="#555555", lw=1)
+        ax.text(x, 57, t, ha="center", va="bottom", fontsize=7)
+    ax.add_patch(plt.Rectangle((4, 53.2), 64, 1.6, color="#9ecae1"))
+    ax.add_patch(plt.Rectangle((68, 53.2), 28, 1.6, color="#fdae6b"))
+    ax.text(36, 51.5, "training outcomes 2018-2023", ha="center", va="top", fontsize=7)
+    ax.text(82, 51.5, "holdout outcomes 2024-2025", ha="center", va="top", fontsize=7)
+    ax.plot([68, 68], [8, 53], color="#b08a3e", lw=0.8, ls="--")
+
+    box(3, 28, 30, 16, "Inputs at the cutoff", ["crashes reported by 31 Dec 2023", "2023 Divvy trips (4.0 M routed)",
+                                                "City bike inventory archived 2022", "network, AADT, context layers*"])
+    box(36, 28, 29, 16, "Matched rankings", ["historical crashes (per mile)", "SPF / EB without Divvy",
+                                             "SPF / EB with Divvy", "same sites, years, covariates"])
+    box(70, 28, 27, 16, "Holdout scoring", ["share of 2024-25 crashes", "captured at 1% and 5%",
+                                            "junctions: share of sites", "segments: share of miles"],
+        fc="#fffaf0", ec="#b08a3e", lw=1.4)
+    arrow((33.4, 36), (35.6, 36))
+    arrow((65.4, 36), (69.6, 36))
+    box(3, 8, 30, 11, "Eligible network", ["28,180 junctions; 95,914 segments", "incl. sites with no prior crash"])
+    box(36, 8, 29, 11, "Primary contrast", ["EB with Divvy minus", "EB without Divvy"], fc="#eef6f1")
+    box(70, 8, 27, 11, "Uncertainty", ["rankings fixed; 1,000 resamples", "of H3 r7 blocks"])
+    arrow((18, 19.4), (18, 27.6)), arrow((50.5, 19.4), (50.5, 27.6)), arrow((83.5, 27.6), (83.5, 19.4))
+    ax.text(3, 2.5, "* current-era layers used as approximations (see Section 3.4).", fontsize=6.3, color="#555555")
+    save(fig, "fig1_design")
+
+
+def fig2():
+    cr = pd.read_parquet(ROOT / "data/processed/crash_level.parquet", columns=["x_ft", "y_ft", "y_ka"]).dropna()
+    seg = gpd.read_file(GPKG, layer="segments", columns=["edge_id"])
+    ex = pd.read_parquet(ROOT / "data/interim/divvy_edge_exposure_hist2023.parquet").set_index("edge_id").trips_yr
+    seg["t"] = seg.edge_id.map(ex).fillna(0)
+    bound = gpd.read_file(GPKG, layer="boundary")
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 5.2))
+    ax = axes[0]
+    ax.scatter(cr.x_ft[cr.y_ka == 0], cr.y_ft[cr.y_ka == 0], s=0.6, c="#9aa5b1", lw=0, alpha=0.6)
+    ax.scatter(cr.x_ft[cr.y_ka == 1], cr.y_ft[cr.y_ka == 1], s=2.2, c=HOT, lw=0)
+    ax.legend(handles=[Line2D([], [], marker="o", ls="", ms=3, color="#9aa5b1", label="B, C, O injury"),
+                       Line2D([], [], marker="o", ls="", ms=3, color=HOT, label="fatal or serious (KA)")],
+              loc="lower left", frameon=False, fontsize=7)
+    ax.set_title("(a) Police-reported bicycle crashes, 2018-2025", loc="left")
+    ax = axes[1]
+    s = seg[seg.t > 50].sort_values("t")
+    s.plot(ax=ax, column="t", cmap="viridis", norm=LogNorm(50, s.t.quantile(0.995)), lw=0.35, legend=True,
+           legend_kwds={"label": "routed Divvy trips per year, 2023 (log)", "shrink": 0.6})
+    ax.set_title("(b) Routed bike-share exposure, 2023", loc="left")
+    for a in axes:
+        bound.boundary.plot(ax=a, color="#555555", lw=0.5)
+        a.set_axis_off(), a.set_aspect("equal")
+    save(fig, "fig2_study_area")
+
+
+def fig3():
+    c = pd.read_csv(S5 / "capture_curves.csv")
+    fig, axes = plt.subplots(2, 2, figsize=(7.4, 5.4), sharex=True)
+    for i, site in enumerate(("intersections", "segments")):
+        for j, ep in enumerate(("all", "KA")):
+            ax = axes[i, j]
+            for r in ("count", "eb_nodiv", "eb_div"):
+                d = c[(c.site == site) & (c.endpoint == ep) & (c.ranking == r)].sort_values("budget")
+                ax.plot(d.budget * 100, d.capture * 100, marker="o", ms=2.5, lw=1.2, color=COL[r], label=LAB[r])
+            for b in (1, 5):
+                ax.axvline(b, color="#bbbbbb", lw=0.6, ls=":")
+            unit = "junctions" if site == "intersections" else "segments"
+            ax.set_title(f"({'abcd'[2 * i + j]}) {unit.capitalize()}, {'all crashes' if ep == 'all' else 'KA crashes'}",
+                         loc="left")
+            ax.set_ylim(0, None)
+            if j == 0:
+                ax.set_ylabel("% of 2024-2025 crashes captured")
+    axes[1, 0].set_xlabel("Budget: % of junctions (top) or % of segment miles (bottom)")
+    axes[1, 1].set_xlabel("Budget: % of junctions (top) or % of segment miles (bottom)")
+    axes[0, 0].legend(frameon=False, fontsize=7, loc="lower right")
+    fig.tight_layout()
+    save(fig, "fig3_capture_curves")
+
+
+def fig4():
+    v = pd.read_csv(S5 / "validation_historical.csv")
+    v = v[(v.design == "historical") & v.contrast.notna()]
+    order = ["primary: Divvy added to EB", "Divvy added to SPF", "EB without Divvy vs counts",
+             "EB with Divvy vs counts", "shrinkage (EB vs SPF, with Divvy)", "severity weighting",
+             "EB with Divvy vs 4,000 ft grid"]
+    names = {"primary: Divvy added to EB": "EB + Divvy  minus  EB (primary)", "Divvy added to SPF": "SPF + Divvy  minus  SPF",
+             "EB without Divvy vs counts": "EB  minus  historical crashes", "EB with Divvy vs counts": "EB + Divvy  minus  historical crashes",
+             "shrinkage (EB vs SPF, with Divvy)": "EB + Divvy  minus  SPF + Divvy", "severity weighting": "EB + Divvy x KA share  minus  EB + Divvy",
+             "EB with Divvy vs 4,000 ft grid": "EB + Divvy  minus  4,000 ft grid"}
+    fig, axes = plt.subplots(1, 4, figsize=(7.4, 3.6), sharey=True)
+    k = 0
+    for site in ("intersections", "segments"):
+        for ep in ("all", "KA"):
+            ax = axes[k]
+            for off, b, col in ((-0.15, 0.01, "#9ecae1"), (0.15, 0.05, "#08519c")):
+                d = v[(v.site == site) & (v.endpoint == ep) & (v.budget == b)].set_index("contrast").reindex(order)
+                y = np.arange(len(order)) + off
+                ax.errorbar(d.capture * 100, y, xerr=[(d.capture - d.lo) * 100, (d.hi - d.capture) * 100], fmt="o",
+                            ms=2.8, color=col, ecolor=col, elinewidth=0.9, capsize=0, label=f"top {b:.0%}")
+            ax.axvline(0, color="#555555", lw=0.6)
+            ax.set_title(f"{'Junctions' if site == 'intersections' else 'Segments'}\n{'all crashes' if ep == 'all' else 'KA crashes'}",
+                         fontsize=8)
+            ax.invert_yaxis() if k == 0 else None
+            k += 1
+    axes[0].set_yticks(range(len(order)), [names[o] for o in order], fontsize=7)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.legend(h, l, loc="lower right", ncol=2, frameon=False, fontsize=7.5, bbox_to_anchor=(0.99, 0.0))
+    fig.text(0.02, 0.012, "Paired difference in capture (percentage points, 95% block-bootstrap interval)", fontsize=8)
+    save(fig, "fig4_paired_contrasts")
+
+
+def figS1():
+    c = pd.read_csv(S5 / "exposure_coverage.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.9))
+    ax = axes[0]
+    d = c[c.by == "cls"].sort_values("miles", ascending=False)
+    x = np.arange(len(d))
+    ax.bar(x - 0.2, d.share_miles_hist_gt0 * 100, 0.4, color="#08519c", label="2023 (pre-cutoff)")
+    ax.bar(x + 0.2, d.share_miles_cur_gt0 * 100, 0.4, color="#9ecae1", label="2024-2025")
+    ax.set_xticks(x, list(d.group), rotation=30, ha="right", fontsize=7)
+    ax.set_ylabel("% of street miles with routed trips")
+    ax.set_title("(a) Coverage by road class", loc="left")
+    ax.legend(frameon=False, fontsize=7)
+    ax = axes[1]
+    d = c[c.by == "sector"].copy()
+    d["lab"] = d.group.str.split(" ").str[0]
+    shares = {"street miles": d.miles / d.miles.sum(), "2023 bike-miles": d.bike_mi_yr_hist / d.bike_mi_yr_hist.sum(),
+              "crashes 2018-2023": d.crashes_2018_23 / d.crashes_2018_23.sum()}
+    x = np.arange(len(d))
+    for k, (lab, v) in enumerate(shares.items()):
+        ax.bar(x + (k - 1) * 0.27, v * 100, 0.27, color=["#bdbdbd", "#08519c", HOT][k], label=lab)
+    ax.set_xticks(x, list(d.lab), fontsize=7.5)
+    ax.set_ylabel("% of city total (segments)")
+    ax.set_title("(b) Share by sector relative to the Loop", loc="left")
+    ax.legend(frameon=False, fontsize=7)
+    fig.tight_layout()
+    save(fig, "figS1_exposure_coverage")
+
+
+if __name__ == "__main__":
+    for k in sys.argv[1:] or ["1", "2", "3", "4", "S1"]:
+        globals()[f"fig{k}"]()

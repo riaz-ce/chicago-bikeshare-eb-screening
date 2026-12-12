@@ -1,0 +1,59 @@
+,mean_abs_shap,source
+cyc_age,0.30219904,police report
+cyc_impaired,0.17216228,police report
+dist_loop_mi,0.10696245,GIS
+cyc_pedpedal_location,0.09847155,police report
+crash_hour,0.09032565,police report
+veh_maneuver,0.09028112,police report
+cyc_pedpedal_action,0.08998085,police report
+veh_first_contact,0.08932824,police report
+drv_age,0.0749485,police report
+drv_driver_vision,0.06529543,police report
+sec_contributory_cause,0.061411846,police report
+log_pois,0.06039762,GIS
+prim_contributory_cause,0.059121404,police report
+log_aadt,0.05474515,GIS
+trafficway_type,0.05152038,police report
+drv_driver_action,0.050081696,police report
+log_divvy_period,0.04963624,GIS
+log_int_max_aadt,0.047330543,GIS
+crash_month,0.044851985,police report
+net_oneway,0.043751102,GIS
+drv_sex,0.041603312,police report
+crash_day_of_week,0.041523233,police report
+log_divvy_yr,0.03851461,GIS
+posted_speed_limit,0.037086893,police report
+drv_impaired,0.037020918,police report
+int_legs,0.032887626,GIS
+int_stop_sign,0.030358441,GIS
+veh_type,0.030270718,police report
+device_condition,0.029996859,police report
+cyc_sex,0.029324768,police report
+num_units,0.028026018,police report
+log_aadt_hcv,0.026066504,GIS
+dooring_i,0.024236785,police report
+road_defect,0.024132907,police report
+cyc_pedpedal_visibility,0.023618208,police report
+lighting_condition,0.022210859,police report
+int_arterial_legs,0.02151846,GIS
+net_bus_stops_250ft,0.020615349,GIS
+bike_facility_at_crash,0.017208211,GIS
+traffic_control_device,0.016791994,police report
+net_lanes,0.012911458,GIS
+net_maxspeed_mph,0.012868753,GIS
+alignment,0.012024856,police report
+first_crash_type,0.01185731,police report
+net_highway,0.010919581,GIS
+int_signal,0.009727276,GIS
+weather_condition,0.009547145,police report
+cyc_helmet,0.008723679,police report
+roadway_surface_cond,0.0074749137,police report
+hit_and_run_i,0.0073280525,police report
+net_rail_stops_1000ft,0.006464366,GIS
+n_cyclists,0.0055735074,police report
+heavy_vehicle,0.003939526,police report
+net_arterial,0.003154996,GIS
+int_marked_crossing,0.002774927,GIS
+parked_vehicle_involved,0.0021122922,police report
+is_intersection,0.00085905904,GIS
+work_zone_i,0.0,police report

@@ -1,0 +1,5 @@
+[21:04:44] OSM traffic control points
+[21:08:28]    osm_signals: 145,339 features
+[21:08:28] OSM points of interest
+[21:11:13]    osm_pois: 49,130 features
+[21:11:13] done

@@ -1,0 +1,59 @@
+{
+  "crashes_downloaded": 15360,
+  "crashes_geocoded": 15334,
+  "location_type": {
+    "intersection": 9550,
+    "segment": 5759,
+    "unmatched": 25
+  },
+  "police_intersection_flag_vs_gis": {
+    "0": {
+      "intersection": 4909,
+      "segment": 4945,
+      "unmatched": 21
+    },
+    "1": {
+      "intersection": 4641,
+      "segment": 814,
+      "unmatched": 4
+    }
+  },
+  "kabco": {
+    "B": 7595,
+    "O": 4415,
+    "C": 1951,
+    "A": 1337,
+    "K": 34,
+    "NaN": 2
+  },
+  "ka_share_by_year": {
+    "2018": 0.091,
+    "2019": 0.093,
+    "2020": 0.106,
+    "2021": 0.097,
+    "2022": 0.109,
+    "2023": 0.088,
+    "2024": 0.076,
+    "2025": 0.072
+  },
+  "bike_facility_at_crash": {
+    "none": 9878,
+    "painted": 1963,
+    "buffered": 1278,
+    "off_street": 961,
+    "shared": 544,
+    "protected": 438,
+    "greenway": 272
+  },
+  "segments_with_aadt_share": 0.203,
+  "segments_with_divvy_share": 0.294,
+  "missing_share_key_vars": {
+    "cyc_age": 0.149,
+    "cyc_sex": 0.013,
+    "cyc_helmet": 0.04,
+    "cyc_pedpedal_location": 0.0,
+    "veh_type": 0.071,
+    "veh_maneuver": 0.071,
+    "net_aadt": 0.323
+  }
+}

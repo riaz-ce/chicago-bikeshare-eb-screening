@@ -1,0 +1,13 @@
+analysis,term,IRR,lo,hi,p,segments_identifying
+"C1 pooled NB 2018-25, year FE",fac_buffered,1.0408,0.9388,1.1537,0.4474,
+"C1 pooled NB 2018-25, year FE",fac_greenway,2.4847,1.9996,3.0876,0.0,
+"C1 pooled NB 2018-25, year FE",fac_off_street,1.1624,0.9919,1.3622,0.0629,
+"C1 pooled NB 2018-25, year FE",fac_painted,1.4087,1.2865,1.5425,0.0,
+"C1 pooled NB 2018-25, year FE",fac_protected,0.6082,0.5066,0.7303,0.0,
+"C1 pooled NB 2018-25, year FE",fac_shared,1.2471,1.0777,1.4432,0.003,
+C2 conditional FE Poisson (within segment),fac_buffered,0.9596,0.6486,1.4197,0.8366,98.0
+C2 conditional FE Poisson (within segment),fac_greenway,1.3233,0.9238,1.8957,0.1266,124.0
+C2 conditional FE Poisson (within segment),fac_off_street,1.1371,0.3654,3.5387,0.8245,3.0
+C2 conditional FE Poisson (within segment),fac_painted,1.24,0.9977,1.5411,0.0524,335.0
+C2 conditional FE Poisson (within segment),fac_protected,1.3692,0.9524,1.9685,0.0898,106.0
+C2 conditional FE Poisson (within segment),fac_shared,0.9184,0.6665,1.2654,0.6026,159.0

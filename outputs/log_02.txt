@@ -1,0 +1,61 @@
+[20:56:28] IDOT AADT 2023
+[20:56:31]    aadt: 614 features
+[20:56:31] OSM bike network (Overpass; a few minutes)
+[21:01:41]    graph: 119,875 nodes, 320,180 directed edges
+[21:01:41] OSM traffic control points
+Traceback (most recent call last):
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/requests/models.py", line 1116, in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/osmnx/_http.py", line 314, in _parse_response
+    response_json: dict[str, Any] | list[dict[str, Any]] = response.json()
+                                                           ^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/requests/models.py", line 1120, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/scripts/02_download_gis_layers.py", line 145, in <module>
+    main(force="--force" in sys.argv)
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/scripts/02_download_gis_layers.py", line 140, in main
+    osm(bnd)
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/scripts/02_download_gis_layers.py", line 114, in osm
+    sig = ox.features_from_polygon(poly, tags={"highway": ["traffic_signals", "stop", "crossing"]})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/osmnx/features.py", line 332, in features_from_polygon
+    return _create_gdf(response_jsons, polygon, tags)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/osmnx/features.py", line 406, in _create_gdf
+    for response_json in response_jsons:
+                         ^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/osmnx/_overpass.py", line 473, in _download_overpass_features
+    yield _overpass_request(OrderedDict(data=query_str))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/osmnx/_overpass.py", line 529, in _overpass_request
+    response_json = _http._parse_response(response)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/osmnx/_http.py", line 320, in _parse_response
+    raise ResponseStatusCodeError(msg) from e
+osmnx._errors.ResponseStatusCodeError: 'overpass-api.de' responded: 413 Request Entity Too Large <html>
+<head><title>413 Request Entity Too Large</title></head>
+<body>
+<center><h1>413 Request Entity Too Large</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+

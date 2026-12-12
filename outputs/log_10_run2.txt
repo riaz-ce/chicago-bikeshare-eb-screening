@@ -1,0 +1,12 @@
+[22:03:18] ===== intersections
+[22:03:20]    28,180 sites in 839 hexagons; BYM2 scaling factor 0.711
+[22:03:20]    sampling M0_NB
+NUTS[nutpie]: [b0, beta, alpha]
+[22:06:21]    max R-hat 1.010, min bulk ESS 422
+[22:06:37]    elpd_loo -9,715.9 (se 133.7); residual Moran's I 0.039
+[22:06:37]    sampling M1_NB_BYM2
+NUTS[nutpie]: [b0, beta, alpha, sigma, rho, theta, phi]
+[22:17:35]    max R-hat 1.101, min bulk ESS 33
+[22:18:01]    sigma 0.64, rho (structured share) 0.95
+[22:18:03]    elpd_loo -9,484.2 (se 131.2); residual Moran's I 0.010
+[22:18:03]    hexagons: 182 hot, 43 cold of 839

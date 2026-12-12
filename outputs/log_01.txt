@@ -1,0 +1,10 @@
+[20:54:23] people: cyclists (PERSON_TYPE = BICYCLE)
+[20:54:38]    15,520 cyclist person records
+[20:54:38] crashes: FIRST_CRASH_TYPE = PEDALCYCLIST
+[20:55:01]    15,094 crash records
+[20:55:01] crashes: 266 cyclist crashes coded with another first crash type
+[20:55:03] people: all persons in 15,360 bicycle crashes
+[20:55:49] vehicles: all units in 15,360 bicycle crashes
+[20:56:32] saved crashes: 15,360 rows x 49 cols -> crashes.parquet
+[20:56:32] saved people: 33,706 rows x 29 cols -> people.parquet
+[20:56:32] saved vehicles: 31,395 rows x 71 cols -> vehicles.parquet

@@ -1,0 +1,57 @@
+site,target,top_share,budget,ranking,capture,lo,hi,eb_freq_minus_this,diff_lo,diff_hi,test_crashes,sites_in_top
+intersections,KA,0.01,share of sites,count_all,0.0783,0.0296,0.1345,0.0304,0.0053,0.054,230,282
+intersections,KA,0.01,share of sites,count_ka,0.087,0.0393,0.142,0.0217,-0.0214,0.0701,230,282
+intersections,KA,0.01,share of sites,grid4000,0.0261,0.0,0.063,0.0826,0.033,0.1309,230,282
+intersections,KA,0.01,share of sites,nb_mu,0.0609,0.0185,0.1046,0.0478,0.0133,0.0844,230,282
+intersections,KA,0.01,share of sites,eb_freq,0.1087,0.0627,0.1568,0.0,0.0,0.0,230,282
+intersections,KA,0.01,share of sites,eb_ka_direct,0.0913,0.0477,0.1366,0.0174,-0.0162,0.0533,230,282
+intersections,KA,0.01,share of sites,composite,0.0826,0.0396,0.1292,0.0261,-0.0069,0.0572,230,282
+intersections,KA,0.05,share of sites,count_all,0.2826,0.202,0.3551,0.0696,0.0086,0.1398,230,1409
+intersections,KA,0.05,share of sites,count_ka,0.3,0.2225,0.3645,0.0522,-0.0347,0.1278,230,1409
+intersections,KA,0.05,share of sites,grid4000,0.2043,0.0755,0.3213,0.1478,0.046,0.2495,230,1409
+intersections,KA,0.05,share of sites,nb_mu,0.2957,0.2069,0.3809,0.0565,0.0074,0.1061,230,1409
+intersections,KA,0.05,share of sites,eb_freq,0.3522,0.2462,0.4382,0.0,0.0,0.0,230,1409
+intersections,KA,0.05,share of sites,eb_ka_direct,0.2913,0.2164,0.3663,0.0609,-0.0025,0.1163,230,1409
+intersections,KA,0.05,share of sites,composite,0.3304,0.2492,0.4022,0.0217,-0.0198,0.0731,230,1409
+intersections,all,0.01,share of sites,count_all,0.1112,0.0761,0.1468,0.0123,-0.0037,0.0304,2931,282
+intersections,all,0.01,share of sites,count_ka,0.0785,0.0549,0.1044,0.045,0.0123,0.075,2931,282
+intersections,all,0.01,share of sites,grid4000,0.0566,0.0004,0.1287,0.0669,0.0085,0.1161,2931,282
+intersections,all,0.01,share of sites,nb_mu,0.0884,0.037,0.1346,0.0351,0.0049,0.0616,2931,282
+intersections,all,0.01,share of sites,eb_freq,0.1235,0.0834,0.1564,0.0,0.0,0.0,2931,282
+intersections,all,0.01,share of sites,eb_ka_direct,0.0884,0.0589,0.1148,0.0351,0.0169,0.0497,2931,282
+intersections,all,0.01,share of sites,composite,0.1105,0.0841,0.1374,0.013,-0.0097,0.0344,2931,282
+intersections,all,0.05,share of sites,count_all,0.3132,0.2592,0.3605,0.0464,0.0199,0.0726,2931,1409
+intersections,all,0.05,share of sites,count_ka,0.2897,0.2422,0.3321,0.0699,0.0373,0.1034,2931,1409
+intersections,all,0.05,share of sites,grid4000,0.1979,0.0701,0.3177,0.1617,0.0775,0.2449,2931,1409
+intersections,all,0.05,share of sites,nb_mu,0.3091,0.2253,0.3929,0.0505,0.0075,0.0925,2931,1409
+intersections,all,0.05,share of sites,eb_freq,0.3596,0.2938,0.4182,0.0,0.0,0.0,2931,1409
+intersections,all,0.05,share of sites,eb_ka_direct,0.3122,0.2527,0.3662,0.0474,0.018,0.0767,2931,1409
+intersections,all,0.05,share of sites,composite,0.3531,0.3021,0.3984,0.0065,-0.0174,0.0308,2931,1409
+segments,KA,0.01,share of network miles,count_all,0.1654,0.1014,0.2242,0.0315,-0.0413,0.1023,127,1367
+segments,KA,0.01,share of network miles,count_ka,0.1575,0.0983,0.2172,0.0394,-0.0316,0.1077,127,1058
+segments,KA,0.01,share of network miles,grid4000,0.0551,0.0,0.1309,0.1417,0.0458,0.2203,127,1190
+segments,KA,0.01,share of network miles,nb_mu,0.126,0.0507,0.2014,0.0709,0.0075,0.1428,127,1040
+segments,KA,0.01,share of network miles,eb_freq,0.1969,0.1071,0.2738,0.0,0.0,0.0,127,1037
+segments,KA,0.01,share of network miles,eb_ka_direct,0.1496,0.0729,0.2227,0.0472,-0.0173,0.119,127,1119
+segments,KA,0.01,share of network miles,composite,0.2047,0.1137,0.2705,-0.0079,-0.046,0.0237,127,979
+segments,KA,0.05,share of network miles,count_all,0.3622,0.2521,0.4584,0.0866,-0.0083,0.1716,127,8828
+segments,KA,0.05,share of network miles,count_ka,0.3622,0.2521,0.4584,0.0866,-0.0083,0.1716,127,8828
+segments,KA,0.05,share of network miles,grid4000,0.1417,0.0565,0.231,0.3071,0.1981,0.4125,127,6058
+segments,KA,0.05,share of network miles,nb_mu,0.4331,0.3023,0.5518,0.0157,-0.0428,0.0718,127,5717
+segments,KA,0.05,share of network miles,eb_freq,0.4488,0.3181,0.5719,0.0,0.0,0.0,127,6263
+segments,KA,0.05,share of network miles,eb_ka_direct,0.4252,0.308,0.5329,0.0236,-0.0331,0.0727,127,5937
+segments,KA,0.05,share of network miles,composite,0.4724,0.3394,0.5831,-0.0236,-0.0672,0.0184,127,6338
+segments,all,0.01,share of network miles,count_all,0.1822,0.138,0.2263,0.0178,-0.0097,0.0439,1910,1367
+segments,all,0.01,share of network miles,count_ka,0.167,0.1242,0.2035,0.033,0.0018,0.0638,1910,1058
+segments,all,0.01,share of network miles,grid4000,0.0602,0.0007,0.141,0.1398,0.0536,0.2061,1910,1190
+segments,all,0.01,share of network miles,nb_mu,0.1686,0.1022,0.2407,0.0314,0.0057,0.0543,1910,1040
+segments,all,0.01,share of network miles,eb_freq,0.2,0.1376,0.2582,0.0,0.0,0.0,1910,1037
+segments,all,0.01,share of network miles,eb_ka_direct,0.1843,0.1142,0.256,0.0157,-0.0071,0.042,1910,1119
+segments,all,0.01,share of network miles,composite,0.2,0.1426,0.2586,0.0,-0.0104,0.0108,1910,979
+segments,all,0.05,share of network miles,count_all,0.356,0.3006,0.4078,0.134,0.0913,0.1693,1910,8828
+segments,all,0.05,share of network miles,count_ka,0.356,0.3006,0.4078,0.134,0.0913,0.1693,1910,8828
+segments,all,0.05,share of network miles,grid4000,0.2403,0.122,0.3412,0.2497,0.1627,0.345,1910,6058
+segments,all,0.05,share of network miles,nb_mu,0.4372,0.3383,0.5162,0.0529,0.0316,0.08,1910,5717
+segments,all,0.05,share of network miles,eb_freq,0.4901,0.4076,0.5609,0.0,0.0,0.0,1910,6263
+segments,all,0.05,share of network miles,eb_ka_direct,0.4435,0.3549,0.5178,0.0466,0.0134,0.0798,1910,5937
+segments,all,0.05,share of network miles,composite,0.4738,0.3999,0.537,0.0162,-0.0146,0.0448,1910,6338

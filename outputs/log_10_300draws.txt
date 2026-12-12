@@ -1,0 +1,26 @@
+[22:36:22] ===== intersections
+[22:36:23]    28,180 sites in 839 hexagons; BYM2 scaling factor 0.711
+[22:36:23]    sampling M0_NB
+NUTS[nutpie]: [b0, beta, alpha]
+[22:38:53]    max R-hat 1.010, min bulk ESS 422
+[22:39:07]    elpd_loo -9,715.9 (se 133.7); residual Moran's I 0.039
+[22:39:07]    sampling M1_NB_BYM2
+NUTS[nutpie]: [b0, beta, alpha, sigma, rho, theta, phi]
+[22:45:22]    max R-hat 1.024, min bulk ESS 127
+[22:45:40]    hexagon effect b: max R-hat 1.012, min bulk ESS 429, 99% of hexagons R-hat < 1.01
+[22:45:41]    sigma 0.65, rho (structured share) 0.96
+[22:45:41]    elpd_loo -9,483.8 (se 131.2); residual Moran's I 0.010
+[22:45:42]    hexagons: 181 hot, 46 cold of 839
+[22:46:29] ===== segments
+[22:46:31]    95,914 sites in 865 hexagons; BYM2 scaling factor 0.695
+[22:46:31]    sampling M0_NB
+NUTS[nutpie]: [b0, beta, alpha]
+[22:51:59]    max R-hat 1.011, min bulk ESS 348
+[22:52:33]    elpd_loo -9,362.5 (se 168.7); residual Moran's I 0.011
+[22:52:33]    sampling M1_NB_BYM2
+NUTS[nutpie]: [b0, beta, alpha, sigma, rho, theta, phi]
+[23:09:23]    max R-hat 1.052, min bulk ESS 58
+[23:10:01]    hexagon effect b: max R-hat 1.031, min bulk ESS 181, 90% of hexagons R-hat < 1.01
+[23:10:01]    sigma 0.84, rho (structured share) 0.96
+[23:10:05]    elpd_loo -9,037.6 (se 163.1); residual Moran's I 0.001
+[23:10:06]    hexagons: 211 hot, 125 cold of 865

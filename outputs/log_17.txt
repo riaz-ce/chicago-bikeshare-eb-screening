@@ -1,0 +1,21 @@
+[00:54:43] crash flow: {'crash_records_2018_2025': 15360, 'geocoded': 15334, 'assigned_junction': 9550, 'assigned_segment': 5759, 'unmatched': 25, 'known_severity': 15332, 'ka_known': 1371, 'train_notified_after_cutoff_excluded': 1}
+[00:54:43] 1. historical exposure (2023 trips, pre-cutoff facility snapshot)
+[00:55:14]    exposure [2023] / fac_2022: 4,015,085 trips routed, 1487 stations, 6,954,129 bike-mi/yr
+[00:55:15] ===== intersections
+[00:55:18]    beta-binomial: log k = 13.96; LR vs no site heterogeneity = 0.00
+[00:55:18]    PRIMARY all: +0.9 pts [-0.6, +2.7]
+[00:55:18]    PRIMARY KA: +0.4 pts [-2.8, +3.5]
+[00:55:23] ===== segments
+[00:55:26]    beta-binomial: log k = 13.97; LR vs no site heterogeneity = 0.00
+[00:55:26]    PRIMARY all: +1.8 pts [+0.4, +3.0]
+[00:55:26]    PRIMARY KA: +1.6 pts [-3.1, +5.6]
+[00:55:32] radius sensitivity
+[00:55:36]    50 ft intersections: count 0.324  eb_nodiv 0.384  eb_div 0.388
+[00:55:37]    50 ft segments: count 0.338  eb_nodiv 0.420  eb_div 0.434
+[00:55:41]    75 ft intersections: count 0.314  eb_nodiv 0.352  eb_div 0.362
+[00:55:42]    75 ft segments: count 0.352  eb_nodiv 0.477  eb_div 0.495
+[00:55:46]    100 ft intersections: count 0.322  eb_nodiv 0.351  eb_div 0.363
+[00:55:47]    100 ft segments: count 0.343  eb_nodiv 0.479  eb_div 0.500
+[00:55:51]    150 ft intersections: count 0.325  eb_nodiv 0.353  eb_div 0.363
+[00:55:53]    150 ft segments: count 0.364  eb_nodiv 0.498  eb_div 0.504
+[00:55:53] done

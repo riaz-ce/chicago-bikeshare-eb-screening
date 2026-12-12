@@ -1,0 +1,41 @@
+[01:16:02] shortest-path routing of 2023 trips
+[01:18:58]    exposure [2023] / fac_2022: 4,015,085 trips routed, 1487 stations, 6,551,300 bike-mi/yr
+[01:18:58]    Spearman preference vs shortest (edges with trips under either): 0.289
+[01:19:14]    intersections: Jaccard of EB-with-Divvy top 5% lists = 0.838
+[01:19:36]    segments: Jaccard of EB-with-Divvy top 5% lists = 0.759
+[01:19:36]              site               routing endpoint                        quantity     value        lo        hi       aic_div  alpha_div  spearman_edges
+0   intersections  preference (primary)      all                        eb_nodiv  0.352439  0.275377  0.417909  26576.420235   0.796320        0.288863
+1   intersections  preference (primary)      all                          eb_div  0.361651  0.292135  0.420610  26576.420235   0.796320        0.288863
+2   intersections  preference (primary)      all               eb_div - eb_nodiv  0.009212 -0.006265  0.024898  26576.420235   0.796320        0.288863
+3   intersections  preference (primary)      all             spf_div - spf_nodiv  0.024224 -0.000781  0.048916  26576.420235   0.796320        0.288863
+4   intersections  preference (primary)       KA                        eb_nodiv  0.343478  0.252358  0.427490  26576.420235   0.796320        0.288863
+5   intersections  preference (primary)       KA                          eb_div  0.347826  0.255801  0.433014  26576.420235   0.796320        0.288863
+6   intersections  preference (primary)       KA               eb_div - eb_nodiv  0.004348 -0.027657  0.032576  26576.420235   0.796320        0.288863
+7   intersections  preference (primary)       KA             spf_div - spf_nodiv  0.013043 -0.038510  0.067746  26576.420235   0.796320        0.288863
+8   intersections         shortest path      all                        eb_nodiv  0.352439  0.275377  0.417909  26657.535095   0.818905        0.288863
+9   intersections         shortest path      all                          eb_div  0.354828  0.280111  0.419351  26657.535095   0.818905        0.288863
+10  intersections         shortest path      all               eb_div - eb_nodiv  0.002388 -0.012102  0.016291  26657.535095   0.818905        0.288863
+11  intersections         shortest path      all             spf_div - spf_nodiv  0.011600 -0.014119  0.034556  26657.535095   0.818905        0.288863
+12  intersections         shortest path       KA                        eb_nodiv  0.343478  0.252358  0.427490  26657.535095   0.818905        0.288863
+13  intersections         shortest path       KA                          eb_div  0.334783  0.242864  0.421129  26657.535095   0.818905        0.288863
+14  intersections         shortest path       KA               eb_div - eb_nodiv -0.008696 -0.031913  0.010625  26657.535095   0.818905        0.288863
+15  intersections         shortest path       KA             spf_div - spf_nodiv -0.021739 -0.063503  0.020586  26657.535095   0.818905        0.288863
+16  intersections         shortest path     list  jaccard_top5_eb_div_vs_primary  0.838226       NaN       NaN           NaN        NaN        0.288863
+17       segments  preference (primary)      all                        eb_nodiv  0.476963  0.386786  0.538677  24499.596812   1.728965        0.288863
+18       segments  preference (primary)      all                          eb_div  0.495288  0.399041  0.562841  24499.596812   1.728965        0.288863
+19       segments  preference (primary)      all               eb_div - eb_nodiv  0.018325  0.005066  0.030723  24499.596812   1.728965        0.288863
+20       segments  preference (primary)      all             spf_div - spf_nodiv  0.031414  0.002032  0.060320  24499.596812   1.728965        0.288863
+21       segments  preference (primary)       KA                        eb_nodiv  0.456693  0.342000  0.551020  24499.596812   1.728965        0.288863
+22       segments  preference (primary)       KA                          eb_div  0.472441  0.347754  0.582585  24499.596812   1.728965        0.288863
+23       segments  preference (primary)       KA               eb_div - eb_nodiv  0.015748 -0.024237  0.056361  24499.596812   1.728965        0.288863
+24       segments  preference (primary)       KA             spf_div - spf_nodiv  0.055118  0.008098  0.095116  24499.596812   1.728965        0.288863
+25       segments         shortest path      all                        eb_nodiv  0.476963  0.386786  0.538677  24602.471824   1.826298        0.288863
+26       segments         shortest path      all                          eb_div  0.492147  0.389995  0.562177  24602.471824   1.826298        0.288863
+27       segments         shortest path      all               eb_div - eb_nodiv  0.015183 -0.003187  0.029423  24602.471824   1.826298        0.288863
+28       segments         shortest path      all             spf_div - spf_nodiv  0.010517 -0.012424  0.031105  24602.471824   1.826298        0.288863
+29       segments         shortest path       KA                        eb_nodiv  0.456693  0.342000  0.551020  24602.471824   1.826298        0.288863
+30       segments         shortest path       KA                          eb_div  0.472441  0.341875  0.584247  24602.471824   1.826298        0.288863
+31       segments         shortest path       KA               eb_div - eb_nodiv  0.015748 -0.028462  0.060752  24602.471824   1.826298        0.288863
+32       segments         shortest path       KA             spf_div - spf_nodiv  0.040061 -0.016132  0.090885  24602.471824   1.826298        0.288863
+33       segments         shortest path     list  jaccard_top5_eb_div_vs_primary  0.758927       NaN       NaN           NaN        NaN        0.288863
+[01:19:36] done

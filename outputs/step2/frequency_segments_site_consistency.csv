@@ -1,0 +1,11 @@
+site,ranking,top_share,n_sites,crashes_2025_on_top_sites,share_of_2025_crashes
+segments,raw_count_2023_24,0.01,959,207,0.21100917431192662
+segments,raw_count_2023_24,0.05,4795,471,0.4801223241590214
+segments,NB_prediction,0.01,959,170,0.17329255861365953
+segments,NB_prediction,0.05,4795,460,0.4689092762487258
+segments,EB_estimate,0.01,959,207,0.21100917431192662
+segments,EB_estimate,0.05,4795,478,0.4872579001019368
+segments,PSI_excess,0.01,959,206,0.20998980632008155
+segments,PSI_excess,0.05,4795,227,0.23139653414882771
+segments,raw_count_per_mile,0.01,959,142,0.14475025484199797
+segments,raw_count_per_mile,0.05,4795,425,0.4332313965341488

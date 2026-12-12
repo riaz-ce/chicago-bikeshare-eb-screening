@@ -1,0 +1,9 @@
+site,ranking,top_share,n_sites,crashes_2025_on_top_sites,share_of_2025_crashes
+intersections,raw_count_2023_24,0.01,281,162,0.10567514677103718
+intersections,raw_count_2023_24,0.05,1409,445,0.2902804957599478
+intersections,NB_prediction,0.01,281,119,0.0776255707762557
+intersections,NB_prediction,0.05,1409,452,0.2948467058056099
+intersections,EB_estimate,0.01,281,152,0.09915198956294846
+intersections,EB_estimate,0.05,1409,489,0.31898238747553814
+intersections,PSI_excess,0.01,281,161,0.1050228310502283
+intersections,PSI_excess,0.05,1409,432,0.28180039138943247

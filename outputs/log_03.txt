@@ -1,0 +1,30 @@
+[21:18:31] load OSM bike graph
+[21:18:58]    182,802 segments, 119,875 nodes
+[21:18:59] match City bike-route snapshots
+[21:19:04] match IDOT AADT
+Traceback (most recent call last):
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/scripts/03_build_network.py", line 169, in <module>
+    main()
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/scripts/03_build_network.py", line 133, in main
+    e = e.join(match_aadt(e, gpd.read_file(BASE, layer="aadt")))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/scripts/03_build_network.py", line 90, in match_aadt
+    ab = aadt.geometry.loc[j.index_right].map(bearing).values
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/pandas/core/series.py", line 5190, in map
+    new_values = self._map_values(func, na_action=na_action)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/pandas/core/base.py", line 1076, in _map_values
+    return arr.map(mapper, na_action=na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/pandas/core/arrays/base.py", line 3006, in map
+    result = map_array(self, mapper, na_action=na_action)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/.venv/lib/python3.12/site-packages/pandas/core/algorithms.py", line 2007, in map_array
+    return lib.map_infer(values, mapper)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/lib.pyx", line 3390, in pandas._libs.lib.map_infer
+  File "/Users/riazuddinahmed/Desktop/KFUPM/Term 252/CRP 514/Term project/Final/Submission/Q1_extension/scripts/03_build_network.py", line 77, in bearing
+    x0, y0 = geom.coords[0]
+    ^^^^^^
+ValueError: too many values to unpack (expected 2)
