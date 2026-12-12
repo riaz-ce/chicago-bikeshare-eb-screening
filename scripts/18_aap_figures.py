@@ -27,7 +27,7 @@ S5 = ROOT / "outputs/step5"
 OUT = ROOT / "outputs/manuscript/AAP_revision/figures"
 OUT.mkdir(parents=True, exist_ok=True)
 mpl.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "font.size": 8,
-                     "axes.titlesize": 9, "axes.titleweight": "bold", "savefig.dpi": 300, "savefig.bbox": "tight",
+                     "axes.titlesize": 9, "axes.titleweight": "bold", "savefig.dpi": 300, "savefig.bbox": "tight", "pdf.fonttype": 42, "ps.fonttype": 42,
                      "axes.spines.top": False, "axes.spines.right": False})
 INK, HOT = "#222222", "#c0392b"
 COL = {"count": "#8c8c8c", "eb_nodiv": "#6baed6", "eb_div": "#08519c", "spf_div": "#9e9ac8", "spf_nodiv": "#cbc9e2"}
