@@ -1,0 +1,49 @@
+{
+  "od_pairs": 163940,
+  "trips": 4014996,
+  "unrouted_actual": 0,
+  "unrouted_alt": 0,
+  "od_pairs_path_changed": 9,
+  "trips_path_changed": 20,
+  "trips_using_cost_changed_edges_actual": 65847,
+  "trips_using_cost_changed_edges_alt": 65827,
+  "trips_using_cost_changed_edges_either": 65847,
+  "trip_miles_actual": 6830908.499372283,
+  "trip_miles_alt": 6830908.885509623,
+  "trip_miles_on_changed_paths_actual": 23.476074071082103,
+  "trip_miles_on_changed_paths_alt": 23.862211411309303,
+  "edges_total": 171380,
+  "edges_street": 90946,
+  "edges_facility_changed": 407,
+  "miles_facility_changed": 5.622844883047973,
+  "edges_cost_changed": 395,
+  "miles_cost_changed": 5.25611201517287,
+  "edges_load_changed": 13,
+  "street_edges_load_changed": 6,
+  "abs_load_change_street_trips": 60.0,
+  "osm_extract": "Overpass attic query dated 31 Dec 2023 (script 02d); fac_osm uses tags highway, bicycle, cycleway, cycleway:left/right/both",
+  "city_layers": {
+    "fac_2022": "9saw-v2cz, valid 15 Nov 2021 - 15 Dec 2022",
+    "fac_2023plus": "hvv9-38ut, current layer from 15 Dec 2022, downloaded Dec 2026 (post-cutoff)"
+  },
+  "eligible_site_exposure": {
+    "intersections": {
+      "sites": 26488,
+      "sites_exposure_changed": 3,
+      "sites_zero_to_positive": 0,
+      "sites_positive_to_zero": 0,
+      "max_abs_change_trips": 12.0,
+      "sum_abs_change_trips": 28.0,
+      "sum_trips_actual": 85827457.5
+    },
+    "segments": {
+      "sites": 90311,
+      "sites_exposure_changed": 6,
+      "sites_zero_to_positive": 0,
+      "sites_positive_to_zero": 0,
+      "max_abs_change_trips": 12.0,
+      "sum_abs_change_trips": 60.0,
+      "sum_trips_actual": 154491024.0
+    }
+  }
+}

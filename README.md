@@ -40,6 +40,9 @@ cd scripts
 ../.venv/bin/python 18_aap_figures.py             # manuscript figures
 ../.venv/bin/python 22_block_size_sensitivity.py  # bootstrap intervals with H3 r6 / r8 blocks (saved rankings)
 zsh 23_dated_network.sh /path/to/empty/work_folder  # rerun on the OSM network dated 31 Dec 2023 (Overpass attic)
+../.venv/bin/python 24_routing_fallback_audit.py   # facility rule on non-street routing links: actual vs archived-only
+Q1_WORK_ROOT=/path/to/dated/work_folder ../.venv/bin/python 24_routing_fallback_audit.py  # same audit, dated network
+../.venv/bin/python 25_spf_fill_benchmark.py      # crash density with zero-history fill by the SPF (saved rankings)
 ../.venv/bin/python 21_release_bundle.py          # deposit bundle release_v1.0/ with INPUT_MANIFEST.csv (local)
 ```
 
@@ -54,6 +57,8 @@ Script 17 downloads nothing; it needs the twelve 2023 Divvy monthly files in `da
 | §3.4, Appendix B (Divvy endpoints) | `outputs/step5/revision_divvy_endpoints.json` |
 | Tables 5, S16, S17 (revision checks, common sites) | `outputs/step5/revision_*.csv`, `revision_common_network.csv` |
 | Tables 5, S16 (bootstrap block size) | `outputs/step5/block_size_sensitivity.csv` |
+| Table 5, Appendix B (routing-fallback audit) | `outputs/step5/routing_fallback_*`, `outputs/dated2023/routing_fallback_*`, `outputs/log_24.txt` |
+| Section 5.3, Appendix D (EB decomposition, SPF-fill benchmark) | `outputs/step5/spf_fill_benchmark.csv`, `outputs/log_25.txt` |
 | Tables 5, S16 (network dated 31 Dec 2023) | `outputs/dated2023/validation_historical.csv`, `dated_vs_primary.csv`, `dated_vs_primary_meta.json` |
 | Appendix E (earlier analyses) | `outputs/step2/`, `outputs/step3/`, `outputs/step4/` |
 

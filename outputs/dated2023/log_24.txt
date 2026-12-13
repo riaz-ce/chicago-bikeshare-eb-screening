@@ -1,0 +1,33 @@
+[20:15:25] facility differs on 407 edges (5.6 mi); cost differs on 395 edges (5.3 mi)
+[20:15:25] 
+   fac_actual fac_archived_only     highway  edges     miles  cost_actual  cost_archived_only
+0    buffered              none     service     19  0.256586  1734.111600         2167.639501
+1    greenway              none     service     53  0.687098  4933.915992         5804.607049
+2    greenway           painted  pedestrian      5  0.275431  1854.200148         1854.200148
+3    greenway           painted     service      7  0.091302   655.621886          655.621886
+4    greenway            shared     service      1  0.015872   113.975024          127.383850
+5        none          buffered     service     31  0.419824  3546.673884         2837.339107
+6        none          greenway     service      1  0.012853   108.584162           92.296538
+7        none           painted     service     13  0.191749  1619.896096         1376.911682
+8        none         protected     service      6  0.078335   661.770072          430.150547
+9        none            shared     service      6  0.084718   715.699472          679.914499
+10    painted              none     service    105  1.207204  8668.689195        10198.457876
+11    painted            shared     service     28  0.298900  2146.338945         2398.849409
+12  protected          buffered     service     34  0.411091  2257.385206         2778.320253
+13  protected              none        path      1  0.070591   242.269634          372.722513
+14  protected              none     service     59  1.001550  5499.711849         8461.095152
+15  protected           painted        path      2  0.049216   168.908229          220.879992
+16  protected           painted     service     11  0.124691   684.700992          895.378220
+17  protected            shared     service      7  0.076713   421.245946          615.667151
+18     shared              none        path      1  0.004743    23.791120           25.043285
+19     shared              none     service     17  0.264378  2121.788533         2233.461614
+[20:15:25] OD matrix (2023, docked both ends, 1-180 min)
+[20:16:11] actual rule reproduces divvy_edge_exposure_hist2023.parquet exactly
+[20:16:14]    intersections: {'sites': 26488, 'sites_exposure_changed': 3, 'sites_zero_to_positive': 0, 'sites_positive_to_zero': 0, 'max_abs_change_trips': 12.0, 'sum_abs_change_trips': 28.0, 'sum_trips_actual': 85827457.5}
+[20:16:15]    intersections 1%: +0.1 [-0.8, +1.1]
+[20:16:15]    intersections 5%: +0.5 [-1.0, +1.9]
+[20:16:16]    segments: {'sites': 90311, 'sites_exposure_changed': 6, 'sites_zero_to_positive': 0, 'sites_positive_to_zero': 0, 'max_abs_change_trips': 12.0, 'sum_abs_change_trips': 60.0, 'sum_trips_actual': 154491024.0}
+[20:16:17]    segments 1%: -0.4 [-1.4, +0.6]
+[20:16:17]    segments 5%: +0.5 [-1.2, +2.0]
+[20:16:17] {"od_pairs": 163940, "trips": 4014996, "unrouted_actual": 0, "unrouted_alt": 0, "od_pairs_path_changed": 9, "trips_path_changed": 20, "trips_using_cost_changed_edges_actual": 65847, "trips_using_cost_changed_edges_alt": 65827, "trips_using_cost_changed_edges_either": 65847, "trip_miles_actual": 6830908.499372283, "trip_miles_alt": 6830908.885509623, "trip_miles_on_changed_paths_actual": 23.476074071082103, "trip_miles_on_changed_paths_alt": 23.862211411309303, "edges_total": 171380, "edges_street": 90946, "edges_facility_changed": 407, "miles_facility_changed": 5.622844883047973, "edges_cost_changed": 395, "miles_cost_changed": 5.25611201517287, "edges_load_changed": 13, "street_edges_load_changed": 6, "abs_load_change_street_trips": 60.0, "osm_extract": "Overpass attic query dated 31 Dec 2023 (script 02d); fac_osm uses tags highway, bicycle, cycleway, cycleway:left/right/both", "city_layers": {"fac_2022": "9saw-v2cz, valid 15 Nov 2021 - 15 Dec 2022", "fac_2023plus": "hvv9-38ut, current layer from 15 Dec 2022, downloaded Dec 2026 (post-cutoff)"}}
+[20:16:17] done
