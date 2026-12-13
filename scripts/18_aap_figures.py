@@ -1,7 +1,7 @@
 """Figures for the AAP revision (outputs/manuscript/AAP_revision/figures, 300 dpi, Times New Roman).
 
 Fig 1  design: historical cutoff, inputs available at the cutoff, matched rankings, holdout scoring
-Fig 2  study area: crashes 2018-2025 and routed 2023 Divvy exposure (pre-cutoff)
+Fig 2  study area: crashes 2018-2025 and routed 2023 Divvy exposure
 Fig 3  capture curves: share of 2024-25 crashes captured vs screening budget (sites / network miles)
 Fig 4  paired contrasts at 1% and 5% budgets with 95% block-bootstrap intervals
 S1     exposure coverage by road class and sector, 2023 vs 2024-25
@@ -24,7 +24,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 ROOT = Path(__file__).resolve().parents[1]
 GPKG = ROOT / "data/processed/chicago_bike_safety.gpkg"
 S5 = ROOT / "outputs/step5"
-OUT = ROOT / "outputs/manuscript/AAP_revision_2/figures"
+OUT = ROOT / "outputs/manuscript/AAP_revision_3/figures"
 OUT.mkdir(parents=True, exist_ok=True)
 mpl.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "font.size": 8,
                      "axes.titlesize": 9, "axes.titleweight": "bold", "savefig.dpi": 300, "savefig.bbox": "tight", "pdf.fonttype": 42, "ps.fonttype": 42,
@@ -193,13 +193,16 @@ def fig4():
 
 def figS1():
     c = pd.read_csv(S5 / "exposure_coverage.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.9))
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.1))
     ax = axes[0]
-    d = c[c.by == "cls"].sort_values("miles", ascending=False)
+    # six road classes, same grouping as Tables S1a and S2 (written by 19b_common_network.py)
+    d = pd.read_csv(S5 / "revision_coverage_by_class.csv").sort_values("miles", ascending=False)
     x = np.arange(len(d))
-    ax.bar(x - 0.2, d.share_miles_hist_gt0 * 100, 0.4, color="#08519c", label="2023 (pre-cutoff)")
-    ax.bar(x + 0.2, d.share_miles_cur_gt0 * 100, 0.4, color="#9ecae1", label="2024-2025")
-    ax.set_xticks(x, list(d.group), rotation=30, ha="right", fontsize=7)
+    ax.bar(x - 0.2, d.share_miles_hist_gt0 * 100, 0.4, color="#08519c", label="2023 trips (primary)")
+    ax.bar(x + 0.2, d.share_miles_cur_gt0 * 100, 0.4, color="#9ecae1", label="2024-2025 trips")
+    labs = [g.replace("other (paths, service, other)", "other*") for g in d.group]
+    ax.set_xticks(x, labs, rotation=30, ha="right", fontsize=7)
+    ax.set_ylim(0, 100)
     ax.set_ylabel("% of street miles with routed trips")
     ax.set_title("(a) Coverage by road class", loc="left")
     ax.legend(frameon=False, fontsize=7)

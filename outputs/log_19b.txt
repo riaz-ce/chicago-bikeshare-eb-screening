@@ -1,0 +1,14 @@
+[14:22:49]    routed {'months': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'trips_routed': 3974778, 'trips_unrouted': 40307, 'stations': 1487, 'edges_in_graph': 171596, 'bike_miles_yr': 7135812.550966638}
+[14:22:53] intersections: {'sites_original': 28180, 'sites_link_removed': 27551, 'sites_common': 27551, 'units_common': 27551.0, 'holdout_all_common': 2886.0, 'holdout_ka_common': 227.0, 'holdout_all_original': 2931.0, 'crash_counts_identical_on_common_sites': True, 'budget_5pct_units': 1377.5500000000002, 'budget_1pct_units': 275.51, 'aic_original': [26576.420235137273, 27108.1222731955], 'aic_link_removed': [26293.98339543522, 26633.26258667009]}
+[14:22:58] segments: {'sites_original': 95914, 'sites_link_removed': 91469, 'sites_common': 91469, 'units_common': 4108.545522927994, 'holdout_all_common': 1734.0, 'holdout_ka_common': 119.0, 'holdout_all_original': 1910.0, 'crash_counts_identical_on_common_sites': True, 'budget_5pct_units': 205.42727614639972, 'budget_1pct_units': 41.085455229279944, 'aic_original': [24499.59681174739, 24822.950125166513], 'aic_link_removed': [22967.452305714207, 23148.509398578324]}
+[14:22:58]    intersections eb_div_orig - eb_nodiv_orig: +0.92 [-0.36, +2.44]
+[14:22:58]    intersections eb_div_lr - eb_nodiv_lr: +0.38 [-0.75, +1.53]
+[14:22:58]    intersections eb_div_lr - eb_div_orig: -0.23 [-1.16, +0.68]
+[14:22:58]    intersections eb_nodiv_lr - eb_nodiv_orig: +0.31 [-0.10, +0.72]
+[14:22:58]    intersections contrast_lr - contrast_orig: -0.54 [-1.39, +0.25]
+[14:22:58]    segments eb_div_orig - eb_nodiv_orig: +1.56 [-0.08, +2.96]
+[14:22:58]    segments eb_div_lr - eb_nodiv_lr: +1.15 [+0.07, +2.13]
+[14:22:58]    segments eb_div_lr - eb_div_orig: -0.81 [-1.81, +0.33]
+[14:22:58]    segments eb_nodiv_lr - eb_nodiv_orig: -0.40 [-1.01, +0.06]
+[14:22:58]    segments contrast_lr - contrast_orig: -0.40 [-1.60, +1.03]
+[14:22:58] done
