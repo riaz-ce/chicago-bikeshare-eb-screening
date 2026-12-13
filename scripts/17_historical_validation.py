@@ -4,7 +4,11 @@ Question: at a fixed screening budget, does routed Divvy exposure improve the id
 street segments and junctions with later police-reported bicycle crashes, beyond a model with the
 same road data and crash history?
 
-PRE-SPECIFIED ANALYSIS PLAN (fixed in this header before the holdout results were computed)
+ANALYSIS PLAN FOR THE REVISED RUN
+  This comparison was specified before the revised run. Related rankings had already been evaluated
+  on the same 2024-2025 crash records in an earlier version of this work, so the holdout is not a
+  previously unseen confirmatory test set; the plan is pre-specified relative to the revised run only
+  (manuscript Section 4.1, Supplementary Appendix C).
   Cutoff        31 Dec 2023. Training outcomes 2018-2023 (crashes notified to police by the cutoff);
                 holdout outcomes 2024-2025.
   Eligible      all street segments >= 10 ft and all street junctions of the network, including
@@ -18,17 +22,20 @@ PRE-SPECIFIED ANALYSIS PLAN (fixed in this header before the holdout results wer
                        eligible sites, same windows), separately for junctions and segments.
   Secondary            KA (fatal or serious) capture; 1% budget; capture curves; historical counts
                        (junctions) and counts per mile (segments); unshrunk SPFs; composite
-                       severity-weighted index; 4,000 ft grid; Vision Zero deaths (descriptive).
+                       severity-weighted index; 4,000 ft grid (training crashes notified by the cutoff,
+                       as for the primary rankings); Vision Zero deaths (descriptive).
   Uncertainty   rankings fixed (models not refit); 1,000 bootstrap resamples of H3 resolution-7
-                blocks; percentile 95% intervals; paired differences in percentage points.
+                blocks; percentile 95% intervals; paired differences in percentage points. Intervals
+                are conditional on the fixed rankings and omit model-estimation and input uncertainty.
   Ties          sites tied at the budget boundary are included fractionally (expected capture under
                 random tie-breaking), so results do not depend on an arbitrary order.
 Robustness: junction radius 50/100/150 ft; current-input sensitivity (2024-25 Divvy, current
 facilities), labelled as such; alternative pre-cutoff facility snapshot (City layer valid from
 2022-12-15 as downloaded in 2026).
 
-Approximations that remain (documented in the audit): the OSM network geometry, transit stops,
-points of interest and IDOT 2023 AADT are current-era layers, not reconstructed to the cutoff.
+Approximations that remain: the OSM network geometry, transit stops and points of interest are
+December 2026 extracts, and the release date of the IDOT 2023 AADT layer is unverified; none is
+reconstructed to the cutoff.
 """
 from __future__ import annotations
 
@@ -390,7 +397,7 @@ def main() -> None:
             gdf, X = sites(site, cr, ex, fc)
             counts(gdf, site, cr)
             st4 = importlib.import_module("15_composite_risk")
-            g2, _ = st4.site_tables(site, cr)  # 4,000 ft grid cell count of each site
+            g2, _ = st4.site_tables(site, cr, notified_cutoff=CUTOFF)  # 4,000 ft grid count, same notification rule
             gdf["grid4000_count"] = g2.grid4000_count.values
             S, m = fit_scores(site, gdf, X, with_secondary=(label == "historical"))
             models[f"{site}:{label}"] = m
@@ -441,7 +448,8 @@ def main() -> None:
 
     cov, rho = coverage(tabs["segments"], expo_hist, expo_cur)
     meta["spearman_hist_vs_current_exposure_segments"] = rho
-    meta["old_table_audit"] = old_table_audit()
+    # both audits need Step 4 layers; the dated-network rerun (script 23) does not rebuild them
+    meta["old_table_audit"] = old_table_audit() if (PROCESSED / "risk_index_segments.parquet").exists() else None
     meta["models"] = models
     res = pd.concat(allres)
     res.to_csv(OUT / "validation_historical.csv", index=False)
@@ -450,7 +458,8 @@ def main() -> None:
     cur.to_csv(OUT / "capture_curves.csv", index=False)
     pd.DataFrame(rad_rows).to_csv(OUT / "radius_sensitivity.csv", index=False)
     cov.to_csv(OUT / "exposure_coverage.csv", index=False)
-    vz_descriptive(tabs, Sh).to_csv(OUT / "vision_zero_descriptive.csv", index=False)
+    if "vz_cyclist_fatalities" in gpd.list_layers(GPKG).name.values:
+        vz_descriptive(tabs, Sh).to_csv(OUT / "vision_zero_descriptive.csv", index=False)
     (OUT / "step5_meta.json").write_text(json.dumps(meta, indent=2, default=float))
     for site in ("intersections", "segments"):
         key = "edge_id" if site == "segments" else "node_id"

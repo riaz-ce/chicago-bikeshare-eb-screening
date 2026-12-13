@@ -1,0 +1,9 @@
+[18:56:08]    intersections r6: 30 blocks; primary +0.9 [-1.5, +3.6]
+[18:56:08]    intersections r7: 145 blocks; primary +0.9 [-0.6, +2.7]
+[18:56:08]    intersections r7 reproduces validation_historical.csv (56 rows)
+[18:56:08]    intersections r8: 839 blocks; primary +0.9 [-0.5, +2.3]
+[18:56:08]    segments r6: 30 blocks; primary +1.8 [-0.4, +3.5]
+[18:56:09]    segments r7: 147 blocks; primary +1.8 [+0.4, +3.0]
+[18:56:09]    segments r7 reproduces validation_historical.csv (56 rows)
+[18:56:09]    segments r8: 865 blocks; primary +1.8 [+0.5, +3.3]
+[18:56:09] done

@@ -1,0 +1,5 @@
+wrote fig1_design
+wrote fig2_study_area
+wrote fig3_capture_curves
+wrote fig4_paired_contrasts
+wrote figS1_exposure_coverage

@@ -24,7 +24,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 ROOT = Path(__file__).resolve().parents[1]
 GPKG = ROOT / "data/processed/chicago_bike_safety.gpkg"
 S5 = ROOT / "outputs/step5"
-OUT = ROOT / "outputs/manuscript/AAP_revision_5/figures"
+OUT = ROOT / "outputs/manuscript/AAP_revision_6/figures"
 OUT.mkdir(parents=True, exist_ok=True)
 mpl.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "font.size": 8,
                      "axes.titlesize": 9, "axes.titleweight": "bold", "savefig.dpi": 300, "savefig.bbox": "tight", "pdf.fonttype": 42, "ps.fonttype": 42,
@@ -45,7 +45,7 @@ def save(fig, name):
 
 def fig1():
     fig, ax = plt.subplots(figsize=(7.4, 4.3))
-    ax.set_xlim(0, 100), ax.set_ylim(0, 74), ax.set_axis_off()
+    ax.set_xlim(0, 100), ax.set_ylim(0, 75), ax.set_axis_off()
 
     def box(x, y, w, h, head, lines, fc="white", ec="#555555", lw=0.9):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.2,rounding_size=1", fc=fc, ec=ec, lw=lw))
@@ -69,17 +69,20 @@ def fig1():
     ax.text(X(2025), 59.6, "holdout crashes 2024-2025", ha="center", va="bottom", fontsize=6.6)
     rows = [(63.5, X(2023), X(2024), "#41ab5d", "Divvy trips, Jan-Dec 2023"),
             (66.5, X(2021 + 10.5 / 12), X(2022 + 11.5 / 12), "#807dba", "City bike inventory valid Nov 2021-Dec 2022"),
-            (69.5, X(2026 + 11 / 12), X(2027), "#969696", "OSM network, POIs, transit stops: Dec 2026 extract*")]
+            (69.5, X(2026 + 11 / 12), X(2027), "#969696", "OSM network, POIs, transit stops: Dec 2026 extracts*")]
     for y, x0, x1, c, t in rows:
         ax.add_patch(plt.Rectangle((x0, y - 0.8), max(x1 - x0, 0.8), 1.6, color=c))
         ax.text(x0 - 0.8, y, t, ha="right", va="center", fontsize=6.3, color="#333333")
-    ax.text(X(2023.5), 72.6, "IDOT AADT 2023 layer (count years 2014-2023; release date not verified)*", ha="center",
-            fontsize=6.3, color="#333333")
+    # AADT: contains 2023 counts, downloaded Dec 2026; release date in between is not verified
+    ax.add_patch(plt.Rectangle((X(2023), 71.7), X(2027) - X(2023), 1.6, fc="white", ec="#969696", lw=0.7,
+                               hatch="////", ls="--"))
+    ax.text(X(2023) - 0.8, 72.5, "IDOT AADT 2023 layer (counts 2014-2023): release date unverified\u2020", ha="right",
+            va="center", fontsize=6.3, color="#333333")
     ax.plot([X(2024), X(2024)], [47, 62], color="#b08a3e", lw=0.8, ls="--")
     ax.text(X(2024) + 0.6, 50.5, "31 Dec 2023 outcome cutoff", fontsize=6.4, color="#b08a3e", va="top")
 
     box(3, 28, 30, 16, "Inputs (partly reconstructed)", ["crashes reported by 31 Dec 2023", "2023 Divvy trips (4.0 M routed)",
-                                                         "archived bike inventory (2022)", "current network and context*"])
+                                                         "archived bike inventory (2022)", "Dec 2026 network*; AADT\u2020"])
     box(36, 28, 29, 16, "Matched rankings", ["historical crashes (per mile)", "SPF / EB without Divvy",
                                              "SPF / EB with Divvy", "same sites, years, covariates"])
     box(70, 28, 27, 16, "Holdout scoring", ["share of 2024-25 crashes", "captured at 1% and 5%",
@@ -87,12 +90,14 @@ def fig1():
         fc="#fffaf0", ec="#b08a3e", lw=1.4)
     arrow((33.4, 36), (35.6, 36))
     arrow((65.4, 36), (69.6, 36))
-    box(3, 8, 30, 11, "Eligible network", ["28,180 junctions; 95,914 segments", "incl. sites with no prior crash"])
-    box(36, 8, 29, 11, "Primary contrast", ["EB with Divvy minus", "EB without Divvy"], fc="#eef6f1")
-    box(70, 8, 27, 11, "Uncertainty", ["rankings fixed; 1,000 resamples", "of H3 r7 blocks"])
-    arrow((18, 19.4), (18, 27.6)), arrow((50.5, 19.4), (50.5, 27.6)), arrow((83.5, 27.6), (83.5, 19.4))
-    ax.text(3, 2.5, "* later than the cutoff; the same layers enter both matched models (Section 3.5).",
-            fontsize=6.3, color="#555555")
+    box(3, 7, 30, 13, "Dec 2026 street network*", ["defines eligible sites: 28,180 junctions,", "95,914 segments (incl. no prior crash)",
+                                                   "and the routing graph for Divvy trips"])
+    box(36, 7, 29, 13, "Primary contrast", ["EB with Divvy minus", "EB without Divvy"], fc="#eef6f1")
+    box(70, 7, 27, 13, "Uncertainty", ["rankings fixed; 1,000 resamples", "of H3 r7 blocks; intervals",
+                                       "conditional on the rankings"])
+    arrow((18, 20.4), (18, 27.6)), arrow((50.5, 20.4), (50.5, 27.6)), arrow((83.5, 27.6), (83.5, 20.4))
+    ax.text(3, 2.2, "* Dec 2026 extracts, later than the cutoff.  \u2020 release date not verified.  "
+            "Both enter the two matched models identically (Section 3.5).", fontsize=6.3, color="#555555")
     save(fig, "fig1_design")
 
 
@@ -110,7 +115,7 @@ def fig2():
     ax = axes[0]
     ax.scatter(cr.x_ft[cr.y_ka == 0], cr.y_ft[cr.y_ka == 0], s=0.6, c="#9aa5b1", lw=0, alpha=0.6)
     ax.scatter(cr.x_ft[cr.y_ka == 1], cr.y_ft[cr.y_ka == 1], s=2.2, c=HOT, lw=0)
-    ax.legend(handles=[Line2D([], [], marker="o", ls="", ms=3, color="#9aa5b1", label="B, C, O or unknown injury"),
+    ax.legend(handles=[Line2D([], [], marker="o", ls="", ms=3, color="#9aa5b1", label="B, C or O injury"),
                        Line2D([], [], marker="o", ls="", ms=3, color=HOT, label="fatal or serious (KA)")],
               loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=1, frameon=False, fontsize=7)
     ax.set_title("(a) Police-reported bicycle crashes, 2018-2025", loc="left")

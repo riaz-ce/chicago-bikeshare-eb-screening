@@ -13,7 +13,8 @@ import pandas as pd
 import requests
 
 # ----------------------------------------------------------------------------- paths
-ROOT = Path(__file__).resolve().parents[1]
+# Q1_WORK_ROOT redirects data and outputs to another folder (used by the dated-network rerun, script 23)
+ROOT = Path(os.environ["Q1_WORK_ROOT"]) if os.environ.get("Q1_WORK_ROOT") else Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
 PROCESSED = ROOT / "data" / "processed"

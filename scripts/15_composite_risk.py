@@ -72,7 +72,10 @@ def beta_binomial_k(ka: np.ndarray, n: np.ndarray, p: np.ndarray) -> float:
     return float(np.exp(logk))
 
 
-def site_tables(site: str, cr: pd.DataFrame) -> tuple[gpd.GeoDataFrame, pd.DataFrame]:
+def site_tables(site: str, cr: pd.DataFrame, notified_cutoff: pd.Timestamp | None = None) -> tuple[gpd.GeoDataFrame, pd.DataFrame]:
+    """Site tables for Step 4. With notified_cutoff (used by script 17), the 4,000 ft grid count keeps only
+    training crashes notified to police by the cutoff, as the primary rankings do; without it (Step 4's own
+    exploratory run) the count is unchanged."""
     key = "edge_id" if site == "segments" else "node_id"
     loc = "segment" if site == "segments" else "intersection"
     gdf, X, _ = (freq.load_segments if site == "segments" else freq.load_intersections)(cr)
@@ -85,7 +88,10 @@ def site_tables(site: str, cr: pd.DataFrame) -> tuple[gpd.GeoDataFrame, pd.DataF
     grid = gpd.read_file(GPKG, layer="grid_4000ft")[["cell_id", "geometry"]]
     cell = gpd.sjoin(pts, grid, predicate="within", how="left")
     gdf["grid4000"] = cell[~cell.index.duplicated()].cell_id.values
-    cell_count = cr[cr.year.isin(TRAIN)].groupby("grid_4000ft").size()
+    tr = cr[cr.year.isin(TRAIN)]
+    if notified_cutoff is not None:
+        tr = tr[tr.notified <= notified_cutoff]
+    cell_count = tr.groupby("grid_4000ft").size()
     gdf["grid4000_count"] = gdf.grid4000.map(cell_count).fillna(0).values
     return gdf, X
 

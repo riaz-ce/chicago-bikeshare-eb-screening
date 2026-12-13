@@ -1,0 +1,17 @@
+[19:01:45] load OSM bike graph
+[19:02:11]    171,380 segments, 111,497 nodes
+[19:02:12] match City bike-route snapshots
+[19:02:16] match IDOT AADT
+[19:02:17]    AADT on 20% of segments (96% of arterials)
+[19:02:17] transit and POI context
+[19:02:22] intersection attributes
+[19:02:28] saved network: 171,380 edges (90,946 street/trail, 4,175 mi), 111,497 nodes (26,488 street junctions, 4,046 signalised)
+facility miles (current):
+fac_current
+buffered       119.8
+greenway        86.0
+none          7218.6
+off_street      85.7
+painted        152.0
+protected       82.7
+shared          49.3

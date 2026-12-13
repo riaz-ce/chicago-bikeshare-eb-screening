@@ -1,0 +1,102 @@
+{
+  "flow_2026": {
+    "crash_records_2018_2025": 15360,
+    "geocoded": 15334,
+    "assigned_junction": 9550,
+    "assigned_segment": 5759,
+    "unmatched": 25,
+    "known_severity": 15332,
+    "ka_known": 1371,
+    "train_notified_after_cutoff_excluded": 1
+  },
+  "flow_2023": {
+    "crash_records_2018_2025": 15360,
+    "geocoded": 15334,
+    "assigned_junction": 9462,
+    "assigned_segment": 5856,
+    "unmatched": 16,
+    "known_severity": 15332,
+    "ka_known": 1371,
+    "train_notified_after_cutoff_excluded": 1
+  },
+  "intersections_2026": {
+    "n_sites": 28180,
+    "miles": null,
+    "events_train": [
+      6618.0,
+      639.0
+    ],
+    "events_holdout": [
+      2931.0,
+      230.0
+    ],
+    "budget_5pct_units": 1409.0,
+    "aic_div": 26576.420235137273,
+    "aic_nodiv": 27108.1222731955,
+    "converged": [
+      true,
+      true
+    ],
+    "share_sites_zero_exposure": 0.30578424414478356
+  },
+  "intersections_2023": {
+    "n_sites": 26488,
+    "miles": null,
+    "events_train": [
+      6576.0,
+      642.0
+    ],
+    "events_holdout": [
+      2885.0,
+      225.0
+    ],
+    "budget_5pct_units": 1324.4,
+    "aic_div": 25657.931597485473,
+    "aic_nodiv": 26083.360904235364,
+    "converged": [
+      true,
+      true
+    ],
+    "share_sites_zero_exposure": 0.2840154032014497
+  },
+  "segments_2026": {
+    "n_sites": 95914,
+    "miles": 4280.930539869258,
+    "events_train": [
+      3844.0,
+      373.0
+    ],
+    "events_holdout": [
+      1910.0,
+      127.0
+    ],
+    "budget_5pct_units": 214.04652699346258,
+    "aic_div": 24499.59681174739,
+    "aic_nodiv": 24822.950125166513,
+    "converged": [
+      true,
+      true
+    ],
+    "share_sites_zero_exposure": 0.5026169276643659
+  },
+  "segments_2023": {
+    "n_sites": 90311,
+    "miles": 4174.556034725749,
+    "events_train": [
+      3889.0,
+      370.0
+    ],
+    "events_holdout": [
+      1962.0,
+      133.0
+    ],
+    "budget_5pct_units": 208.7278017362878,
+    "aic_div": 24022.337853447876,
+    "aic_nodiv": 24334.385908330216,
+    "converged": [
+      true,
+      true
+    ],
+    "share_sites_zero_exposure": 0.4838502508000133
+  }
+}

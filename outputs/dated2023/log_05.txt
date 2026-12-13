@@ -1,0 +1,15 @@
+[19:03:22] crash-level table
+[19:03:23]    15,360 crashes; 15,334 geocoded inside Chicago (99.8%)
+[19:03:23] load network + exposure
+[19:03:24] snap crashes to intersections / segments
+[19:03:24] spatial context at the crash location
+[19:03:24] areal units
+[19:03:38]    grid_500ft: 26,664 cells
+[19:03:42]    grid_1000ft: 6,866 cells
+[19:03:44]    grid_2000ft: 1,802 cells
+[19:03:45]    grid_4000ft: 498 cells
+[19:03:47]    h3_r8: 898 hexagons
+[19:03:49]    h3_r9: 6,053 hexagons
+[19:03:49] segment and intersection units
+[19:03:49] write GeoPackage + parquet
+[19:03:51] done -> <WORK_ROOT>/data/processed/chicago_bike_safety.gpkg
