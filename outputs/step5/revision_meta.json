@@ -1,0 +1,135 @@
+{
+  "exposure_reconciliation": {
+    "routing_graph_edges": 182802,
+    "routing_graph_miles": 7939.9487064970845,
+    "routing_edges_with_trips": 49067,
+    "routing_bike_miles_yr": 6954129.093143858,
+    "street_edges": 96662,
+    "street_miles": 4281.943369589593,
+    "eligible_segments": 95914,
+    "eligible_miles": 4280.930539869258,
+    "eligible_with_trips": 47706,
+    "eligible_miles_with_trips": 1971.3607076996386,
+    "eligible_bike_miles_yr": 6874775.812918726,
+    "junctions": 28180,
+    "junctions_with_trips": 19563,
+    "routing_share_edges_with_trips": 0.26841610048030107,
+    "eligible_share_with_trips": 0.497383072335634,
+    "eligible_share_miles_with_trips": 0.4604981765856554,
+    "non_eligible_bike_miles_yr": 79353.28022513166
+  },
+  "jan_nov_exposure": {
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "trips_routed": 3857503,
+    "trips_unrouted": 0,
+    "stations": 1472,
+    "edges_in_graph": 182802,
+    "bike_miles_yr": 7328971.019430449
+  },
+  "models_jan_nov": {
+    "intersections": {
+      "n_sites": 28180,
+      "units": 28180.0,
+      "test_all": 2931.0,
+      "test_ka": 230.0,
+      "aic_div": 26576.383719652767,
+      "aic_nodiv": 27108.1222731955,
+      "alpha_div": 0.7960376057733983,
+      "alpha_nodiv": 0.9950456484065557,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    "segments": {
+      "n_sites": 95914,
+      "units": 4280.930539869258,
+      "test_all": 1910.0,
+      "test_ka": 127.0,
+      "aic_div": 24500.45780152824,
+      "aic_nodiv": 24822.950125166513,
+      "alpha_div": 1.7299194327506553,
+      "alpha_nodiv": 2.0262558429819326,
+      "converged": [
+        true,
+        true
+      ]
+    }
+  },
+  "spearman_janNov_vs_full_eligible": 0.9974549573299664,
+  "precutoff_network": {
+    "edges_total": 182802,
+    "edges_retained": 171596,
+    "miles_total": 7939.9487064970845,
+    "miles_retained": 7609.319508084564,
+    "street_miles_retained": 4109.5041769490035,
+    "edges_way_new": 23844,
+    "edges_node_new": 22480,
+    "street_edges_dropped": 4485,
+    "way_id_max": 1235937500,
+    "node_id_max": 11474218750
+  },
+  "precutoff_exposure": {
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "trips_routed": 3974778,
+    "trips_unrouted": 40307,
+    "stations": 1487,
+    "edges_in_graph": 171596,
+    "bike_miles_yr": 7135812.550966638
+  },
+  "models_precutoff": {
+    "intersections": {
+      "n_sites": 27551,
+      "units": 27551.0,
+      "test_all": 2886.0,
+      "test_ka": 227.0,
+      "aic_div": 26293.98339543522,
+      "aic_nodiv": 26633.26258667009,
+      "alpha_div": 0.8473317957862458,
+      "alpha_nodiv": 0.9636743444810693,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    "segments": {
+      "n_sites": 91469,
+      "units": 4108.545522927994,
+      "test_all": 1734.0,
+      "test_ka": 119.0,
+      "aic_div": 22967.452305714207,
+      "aic_nodiv": 23148.509398578324,
+      "alpha_div": 1.7709228484544506,
+      "alpha_nodiv": 1.9545792343469328,
+      "converged": [
+        true,
+        true
+      ]
+    }
+  }
+}

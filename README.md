@@ -16,6 +16,8 @@ cd scripts
 ../.venv/bin/python 15_composite_risk.py                             # KA share and grid helpers used by 17
 ../.venv/bin/python 17_historical_validation.py   # main analysis: 31 Dec 2023 cutoff -> outputs/step5
 ../.venv/bin/python 17b_routing_sensitivity.py    # shortest-path routing sensitivity -> outputs/step5
+../.venv/bin/python 19_revision_checks.py         # per-year scoring, list churn, zero-history interval,
+                                                  # Jan-Nov 2023 trips, pre-cutoff OSM links -> outputs/step5/revision_*
 ../.venv/bin/python 18_aap_figures.py             # manuscript figures
 ```
 

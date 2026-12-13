@@ -24,7 +24,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 ROOT = Path(__file__).resolve().parents[1]
 GPKG = ROOT / "data/processed/chicago_bike_safety.gpkg"
 S5 = ROOT / "outputs/step5"
-OUT = ROOT / "outputs/manuscript/AAP_revision/figures"
+OUT = ROOT / "outputs/manuscript/AAP_revision_2/figures"
 OUT.mkdir(parents=True, exist_ok=True)
 mpl.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "font.size": 8,
                      "axes.titlesize": 9, "axes.titleweight": "bold", "savefig.dpi": 300, "savefig.bbox": "tight", "pdf.fonttype": 42, "ps.fonttype": 42,
@@ -44,31 +44,42 @@ def save(fig, name):
 
 
 def fig1():
-    fig, ax = plt.subplots(figsize=(7.4, 3.6))
-    ax.set_xlim(0, 100), ax.set_ylim(0, 60), ax.set_axis_off()
+    fig, ax = plt.subplots(figsize=(7.4, 4.3))
+    ax.set_xlim(0, 100), ax.set_ylim(0, 74), ax.set_axis_off()
 
     def box(x, y, w, h, head, lines, fc="white", ec="#555555", lw=0.9):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.2,rounding_size=1", fc=fc, ec=ec, lw=lw))
         ax.text(x + w / 2, y + h - 1.6, head, ha="center", va="top", fontsize=7.6, fontweight="bold", color=INK)
         for i, t in enumerate(lines):
-            ax.text(x + w / 2, y + h - 4.6 - 2.5 * i, t, ha="center", va="top", fontsize=6.5, color="#444444")
+            ax.text(x + w / 2, y + h - 4.6 - 2.5 * i, t, ha="center", va="top", fontsize=6.4, color="#444444")
 
     def arrow(a, b, color="#666666"):
         ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=8, lw=0.8, color=color, shrinkA=0, shrinkB=0))
 
-    # timeline
-    ax.plot([4, 96], [55, 55], color="#999999", lw=1)
-    for x, t in [(4, "2018"), (68, "31 Dec 2023\ncutoff"), (96, "2025")]:
-        ax.plot([x, x], [54, 56], color="#555555", lw=1)
-        ax.text(x, 57, t, ha="center", va="bottom", fontsize=7)
-    ax.add_patch(plt.Rectangle((4, 53.2), 64, 1.6, color="#9ecae1"))
-    ax.add_patch(plt.Rectangle((68, 53.2), 28, 1.6, color="#fdae6b"))
-    ax.text(36, 51.5, "training outcomes 2018-2023", ha="center", va="top", fontsize=7)
-    ax.text(82, 51.5, "holdout outcomes 2024-2025", ha="center", va="top", fontsize=7)
-    ax.plot([68, 68], [8, 53], color="#b08a3e", lw=0.8, ls="--")
+    # timeline, Jan 2018 to Dec 2026
+    X = lambda yr: 6 + 88 * (yr - 2018) / 9  # noqa: E731
+    ax.plot([X(2018), X(2027)], [56, 56], color="#999999", lw=1)
+    for yr in range(2018, 2028):
+        ax.plot([X(yr), X(yr)], [55.3, 56.7], color="#777777", lw=0.6)
+        if yr < 2027:
+            ax.text(X(yr + 0.5), 53.6, str(yr), ha="center", va="top", fontsize=6.3, color="#555555")
+    ax.add_patch(plt.Rectangle((X(2018), 57.2), X(2024) - X(2018), 1.8, color="#9ecae1"))
+    ax.add_patch(plt.Rectangle((X(2024), 57.2), X(2026) - X(2024), 1.8, color="#fdae6b"))
+    ax.text(X(2021), 59.6, "training crashes 2018-2023 (reported by cutoff)", ha="center", va="bottom", fontsize=6.6)
+    ax.text(X(2025), 59.6, "holdout crashes 2024-2025", ha="center", va="bottom", fontsize=6.6)
+    rows = [(63.5, X(2023), X(2024), "#41ab5d", "Divvy trips, Jan-Dec 2023"),
+            (66.5, X(2021 + 10.5 / 12), X(2022 + 11.5 / 12), "#807dba", "City bike inventory valid Nov 2021-Dec 2022"),
+            (69.5, X(2026 + 11 / 12), X(2027), "#969696", "OSM network, POIs, transit stops: Dec 2026 extract*")]
+    for y, x0, x1, c, t in rows:
+        ax.add_patch(plt.Rectangle((x0, y - 0.8), max(x1 - x0, 0.8), 1.6, color=c))
+        ax.text(x0 - 0.8, y, t, ha="right", va="center", fontsize=6.3, color="#333333")
+    ax.text(X(2023.5), 72.6, "IDOT AADT 2023 layer (count years 2014-2023; release date not verified)*", ha="center",
+            fontsize=6.3, color="#333333")
+    ax.plot([X(2024), X(2024)], [47, 62], color="#b08a3e", lw=0.8, ls="--")
+    ax.text(X(2024) + 0.6, 50.5, "31 Dec 2023 outcome cutoff", fontsize=6.4, color="#b08a3e", va="top")
 
-    box(3, 28, 30, 16, "Inputs at the cutoff", ["crashes reported by 31 Dec 2023", "2023 Divvy trips (4.0 M routed)",
-                                                "City bike inventory archived 2022", "network, AADT, context layers*"])
+    box(3, 28, 30, 16, "Inputs (partly reconstructed)", ["crashes reported by 31 Dec 2023", "2023 Divvy trips (4.0 M routed)",
+                                                         "archived bike inventory (2022)", "current network and context*"])
     box(36, 28, 29, 16, "Matched rankings", ["historical crashes (per mile)", "SPF / EB without Divvy",
                                              "SPF / EB with Divvy", "same sites, years, covariates"])
     box(70, 28, 27, 16, "Holdout scoring", ["share of 2024-25 crashes", "captured at 1% and 5%",
@@ -80,32 +91,46 @@ def fig1():
     box(36, 8, 29, 11, "Primary contrast", ["EB with Divvy minus", "EB without Divvy"], fc="#eef6f1")
     box(70, 8, 27, 11, "Uncertainty", ["rankings fixed; 1,000 resamples", "of H3 r7 blocks"])
     arrow((18, 19.4), (18, 27.6)), arrow((50.5, 19.4), (50.5, 27.6)), arrow((83.5, 27.6), (83.5, 19.4))
-    ax.text(3, 2.5, "* current-era layers used as approximations (see Section 3.4).", fontsize=6.3, color="#555555")
+    ax.text(3, 2.5, "* later than the cutoff; the same layers enter both matched models (Section 3.5).",
+            fontsize=6.3, color="#555555")
     save(fig, "fig1_design")
 
 
 def fig2():
+    from matplotlib.cm import ScalarMappable
     cr = pd.read_parquet(ROOT / "data/processed/crash_level.parquet", columns=["x_ft", "y_ft", "y_ka"]).dropna()
     seg = gpd.read_file(GPKG, layer="segments", columns=["edge_id"])
     ex = pd.read_parquet(ROOT / "data/interim/divvy_edge_exposure_hist2023.parquet").set_index("edge_id").trips_yr
     seg["t"] = seg.edge_id.map(ex).fillna(0)
     bound = gpd.read_file(GPKG, layer="boundary")
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 5.2))
+    loop = gpd.GeoSeries(gpd.points_from_xy([-87.6278], [41.8819]), crs="EPSG:4326").to_crs(bound.crs).iloc[0]
+    x0, y0, x1, y1 = bound.total_bounds
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 5.6))
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.95, bottom=0.12, wspace=0.04)
     ax = axes[0]
     ax.scatter(cr.x_ft[cr.y_ka == 0], cr.y_ft[cr.y_ka == 0], s=0.6, c="#9aa5b1", lw=0, alpha=0.6)
     ax.scatter(cr.x_ft[cr.y_ka == 1], cr.y_ft[cr.y_ka == 1], s=2.2, c=HOT, lw=0)
-    ax.legend(handles=[Line2D([], [], marker="o", ls="", ms=3, color="#9aa5b1", label="B, C, O injury"),
+    ax.legend(handles=[Line2D([], [], marker="o", ls="", ms=3, color="#9aa5b1", label="B, C, O or unknown injury"),
                        Line2D([], [], marker="o", ls="", ms=3, color=HOT, label="fatal or serious (KA)")],
-              loc="lower left", frameon=False, fontsize=7)
+              loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=1, frameon=False, fontsize=7)
     ax.set_title("(a) Police-reported bicycle crashes, 2018-2025", loc="left")
     ax = axes[1]
     s = seg[seg.t > 50].sort_values("t")
-    s.plot(ax=ax, column="t", cmap="viridis", norm=LogNorm(50, s.t.quantile(0.995)), lw=0.35, legend=True,
-           legend_kwds={"label": "routed Divvy trips per year, 2023 (log)", "shrink": 0.6})
+    norm = LogNorm(50, s.t.quantile(0.995))
+    s.plot(ax=ax, column="t", cmap="viridis", norm=norm, lw=0.35)
+    cax = ax.inset_axes([0.12, -0.05, 0.76, 0.025])
+    cb = fig.colorbar(ScalarMappable(norm=norm, cmap="viridis"), cax=cax, orientation="horizontal")
+    cb.set_label("routed Divvy trips per year, 2023 (log scale; shown where > 50)", fontsize=7)
+    cb.ax.tick_params(labelsize=6.5)
     ax.set_title("(b) Routed bike-share exposure, 2023", loc="left")
     for a in axes:
         bound.boundary.plot(ax=a, color="#555555", lw=0.5)
+        a.set_xlim(x0 - 2000, x1 + 2000), a.set_ylim(y0 - 2000, y1 + 2000)
         a.set_axis_off(), a.set_aspect("equal")
+        a.plot(loop.x, loop.y, marker="*", ms=7, color="black", mec="white", mew=0.5, zorder=5)
+        a.text(loop.x - 3000, loop.y, "Loop", fontsize=7, fontweight="bold", ha="right", va="center", zorder=5,
+               bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
+        a.text(loop.x + 9000, loop.y + 15000, "Lake\nMichigan", fontsize=6.5, style="italic", color="#4a6f8a", ha="left")
     save(fig, "fig2_study_area")
 
 
