@@ -37,6 +37,11 @@ Script 17 downloads nothing; it needs the twelve 2023 Divvy monthly files in `da
 | Tables 5, S16, S17 (revision checks, common sites) | `outputs/step5/revision_*.csv`, `revision_common_network.csv` |
 | Appendix E (earlier analyses) | `outputs/step2/`, `outputs/step3/`, `outputs/step4/` |
 
+`INPUT_MANIFEST.csv` lists every input file with its source, dataset identifier, terms, size and SHA-256 checksum,
+so a fresh download can be checked against the files used here. Raw and processed data are not stored in this
+repository; scripts 01-05 download or rebuild them from the public sources. The Divvy monthly trip files are not
+redistributed (Divvy Data License Agreement); download them from https://divvybikes.com/system-data.
+
 Optional: set `SOCRATA_APP_TOKEN` in the environment to raise the Chicago Data Portal rate limit.
 
 ---
