@@ -45,7 +45,7 @@ def save(fig, name):
 
 def fig1():
     fig, ax = plt.subplots(figsize=(7.4, 4.3))
-    ax.set_xlim(0, 100), ax.set_ylim(0, 75), ax.set_axis_off()
+    ax.set_xlim(0, 100), ax.set_ylim(0, 76), ax.set_axis_off()
 
     def box(x, y, w, h, head, lines, fc="white", ec="#555555", lw=0.9):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.2,rounding_size=1", fc=fc, ec=ec, lw=lw))
@@ -67,16 +67,17 @@ def fig1():
     ax.add_patch(plt.Rectangle((X(2024), 57.2), X(2026) - X(2024), 1.8, color="#fdae6b"))
     ax.text(X(2021), 59.6, "training crashes 2018-2023 (reported by cutoff)", ha="center", va="bottom", fontsize=6.6)
     ax.text(X(2025), 59.6, "holdout crashes 2024-2025", ha="center", va="bottom", fontsize=6.6)
-    rows = [(63.5, X(2023), X(2024), "#41ab5d", "Divvy trips, Jan-Dec 2023"),
-            (66.5, X(2021 + 10.5 / 12), X(2022 + 11.5 / 12), "#807dba", "City bike inventory valid Nov 2021-Dec 2022"),
-            (69.5, X(2026 + 11 / 12), X(2027), "#969696", "OSM network, POIs, transit stops: Dec 2026 extracts*")]
+    rows = [(63.4, X(2023), X(2024), "#41ab5d", "Divvy trips, Jan-Dec 2023"),
+            (66.0, X(2021 + 10.5 / 12), X(2022 + 11.5 / 12), "#807dba", "City bike inventory valid Nov 2021-Dec 2022"),
+            (68.6, X(2026 + 11 / 12), X(2027), "#969696", "OpenStreetMap street network, POIs, signals: Dec 2026 extract*"),
+            (71.2, X(2026 + 11 / 12), X(2027), "#969696", "CTA GTFS bus and rail stops: Dec 2026 feed*")]
     for y, x0, x1, c, t in rows:
         ax.add_patch(plt.Rectangle((x0, y - 0.8), max(x1 - x0, 0.8), 1.6, color=c))
         ax.text(x0 - 0.8, y, t, ha="right", va="center", fontsize=6.3, color="#333333")
     # AADT: contains 2023 counts, downloaded Dec 2026; release date in between is not verified
-    ax.add_patch(plt.Rectangle((X(2023), 71.7), X(2027) - X(2023), 1.6, fc="white", ec="#969696", lw=0.7,
+    ax.add_patch(plt.Rectangle((X(2023), 73.0), X(2027) - X(2023), 1.6, fc="white", ec="#969696", lw=0.7,
                                hatch="////", ls="--"))
-    ax.text(X(2023) - 0.8, 72.5, "IDOT AADT 2023 layer (counts 2014-2023): release date unverified\u2020", ha="right",
+    ax.text(X(2023) - 0.8, 73.8, "IDOT AADT 2023 layer (counts 2014-2023): release date unverified\u2020", ha="right",
             va="center", fontsize=6.3, color="#333333")
     ax.plot([X(2024), X(2024)], [47, 62], color="#b08a3e", lw=0.8, ls="--")
     ax.text(X(2024) + 0.6, 50.5, "31 Dec 2023 outcome cutoff", fontsize=6.4, color="#b08a3e", va="top")
@@ -96,7 +97,7 @@ def fig1():
     box(70, 7, 27, 13, "Uncertainty", ["rankings fixed; 1,000 resamples", "of H3 r7 blocks; intervals",
                                        "conditional on the rankings"])
     arrow((18, 20.4), (18, 27.6)), arrow((50.5, 20.4), (50.5, 27.6)), arrow((83.5, 27.6), (83.5, 20.4))
-    ax.text(3, 3.0, "* Dec 2026 extracts, later than the cutoff.  \u2020 IDOT AADT release date not verified.  "
+    ax.text(3, 3.0, "* Dec 2026 downloads, later than the cutoff.  \u2020 IDOT AADT release date not verified.  "
             "The matched models share the same", fontsize=6.3, color="#555555")
     ax.text(3, 0.2, "eligible sites and baseline covariates. The street network also determines the routes used to "
             "construct the Divvy predictor.", fontsize=6.3, color="#555555")
@@ -117,8 +118,8 @@ def fig2():
     ax = axes[0]
     ax.scatter(cr.x_ft[cr.y_ka == 0], cr.y_ft[cr.y_ka == 0], s=0.6, c="#9aa5b1", lw=0, alpha=0.6)
     ax.scatter(cr.x_ft[cr.y_ka == 1], cr.y_ft[cr.y_ka == 1], s=2.2, c=HOT, lw=0)
-    ax.legend(handles=[Line2D([], [], marker="o", ls="", ms=3, color="#9aa5b1", label="B, C or O injury"),
-                       Line2D([], [], marker="o", ls="", ms=3, color=HOT, label="fatal or serious (KA)")],
+    ax.legend(handles=[Line2D([], [], marker="o", ls="", ms=3, color="#9aa5b1", label="Other known severity (B, C, or O)"),
+                       Line2D([], [], marker="o", ls="", ms=3, color=HOT, label="Fatal or serious (KA)")],
               loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=1, frameon=False, fontsize=7)
     ax.set_title("(a) Police-reported bicycle crashes, 2018-2025", loc="left")
     ax = axes[1]
@@ -138,6 +139,8 @@ def fig2():
         a.text(loop.x - 3000, loop.y, "Loop", fontsize=7, fontweight="bold", ha="right", va="center", zorder=5,
                bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
         a.text(loop.x + 9000, loop.y + 15000, "Lake\nMichigan", fontsize=6.5, style="italic", color="#4a6f8a", ha="left")
+    fig.text(0.99, 0.006, "\u00a9 OpenStreetMap contributors, https://www.openstreetmap.org/copyright", ha="right",
+             va="bottom", fontsize=7.5, color="#333333")
     save(fig, "fig2_study_area")
 
 

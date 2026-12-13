@@ -30,7 +30,7 @@ SOURCES = [  # (glob under data/, source, identifier, licence/terms, include, re
      "Derived layer rebuilt by scripts 02-03; large file"),
     ("interim/osm_bike.graphml", "OpenStreetMap via OSMnx, data timestamp 12 Dec 2026", "derived (script 03)", "ODbL, (c) OpenStreetMap contributors", False,
      "Derived routing graph rebuilt by script 03; large file"),
-    ("interim/base_layers.gpkg", "City bike routes 9saw-v2cz and hvv9-38ut; CTA GTFS and rail stops 8pix-ypme; OSM POIs and signals", "derived (script 02)", "source terms (City of Chicago; CTA; ODbL)", False,
+    ("interim/base_layers.gpkg", "City bike routes 9saw-v2cz and hvv9-38ut; CTA GTFS bus and rail stops; OSM POIs and signals", "derived (script 02)", "source terms (City of Chicago; CTA; ODbL)", False,
      "Derived layer rebuilt by script 02"),
     ("interim/aadt_2023_raw.parquet", "IDOT AADT_Historical feature service, 2023 layer", "AADT_Historical", "IDOT public data", False, "Rebuilt by script 02"),
 ]

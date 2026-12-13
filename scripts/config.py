@@ -70,7 +70,7 @@ DATASETS = {
     "vehicles": "68nd-jvt3",
     "boundary": "qqq8-j68g",
     "divvy_stations": "bbyy-e7gq",
-    "cta_l_stops": "8pix-ypme",
+    "cta_l_stops": "8pix-ypme",  # not used: rail stops come from the CTA GTFS feed (script 02)
 }
 # Bike-route snapshots: (dataset id, first date the snapshot applies, label field)
 BIKE_ROUTE_SNAPSHOTS = [
