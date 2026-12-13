@@ -84,7 +84,7 @@ def fig1():
     box(3, 28, 30, 16, "Inputs (partly reconstructed)", ["crashes reported by 31 Dec 2023", "2023 Divvy trips (4.0 M routed)",
                                                          "archived bike inventory (2022)", "Dec 2026 network*; AADT\u2020"])
     box(36, 28, 29, 16, "Matched rankings", ["historical crashes (per mile)", "SPF / EB without Divvy",
-                                             "SPF / EB with Divvy", "same sites, years, covariates"])
+                                             "SPF / EB with Divvy", "same sites, years, and baseline covariates"])
     box(70, 28, 27, 16, "Holdout scoring", ["share of 2024-25 crashes", "captured at 1% and 5%",
                                             "junctions: share of sites", "segments: share of miles"],
         fc="#fffaf0", ec="#b08a3e", lw=1.4)
@@ -96,8 +96,10 @@ def fig1():
     box(70, 7, 27, 13, "Uncertainty", ["rankings fixed; 1,000 resamples", "of H3 r7 blocks; intervals",
                                        "conditional on the rankings"])
     arrow((18, 20.4), (18, 27.6)), arrow((50.5, 20.4), (50.5, 27.6)), arrow((83.5, 27.6), (83.5, 20.4))
-    ax.text(3, 2.2, "* Dec 2026 extracts, later than the cutoff.  \u2020 release date not verified.  "
-            "Both enter the two matched models identically (Section 3.5).", fontsize=6.3, color="#555555")
+    ax.text(3, 3.0, "* Dec 2026 extracts, later than the cutoff.  \u2020 IDOT AADT release date not verified.  "
+            "The matched models share the same", fontsize=6.3, color="#555555")
+    ax.text(3, 0.2, "eligible sites and baseline covariates. The street network also determines the routes used to "
+            "construct the Divvy predictor.", fontsize=6.3, color="#555555")
     save(fig, "fig1_design")
 
 
