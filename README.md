@@ -9,7 +9,7 @@ not included; they are public and scripts 01-04 download them (see "Data sources
 
 | Available here | Not available here |
 |---|---|
-| analysis scripts 01-21 and settings (`scripts/`) | raw crash, GIS and Divvy files (`data/raw/`) |
+| analysis scripts 01-25 and settings (`scripts/`) | raw crash, GIS and Divvy files (`data/raw/`) |
 | pinned environment (`requirements.txt`) | the built GIS database and site tables (`data/interim/`, `data/processed/`) |
 | `INPUT_MANIFEST.csv`: source, identifier, size and SHA-256 of each study input | |
 | run logs (`outputs/log_*.txt`) and tabular outputs (`outputs/step2`-`step5`) | |
