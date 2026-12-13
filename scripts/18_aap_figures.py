@@ -24,7 +24,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 ROOT = Path(__file__).resolve().parents[1]
 GPKG = ROOT / "data/processed/chicago_bike_safety.gpkg"
 S5 = ROOT / "outputs/step5"
-OUT = ROOT / "outputs/manuscript/AAP_revision_3/figures"
+OUT = ROOT / "outputs/manuscript/AAP_revision_5/figures"
 OUT.mkdir(parents=True, exist_ok=True)
 mpl.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "font.size": 8,
                      "axes.titlesize": 9, "axes.titleweight": "bold", "savefig.dpi": 300, "savefig.bbox": "tight", "pdf.fonttype": 42, "ps.fonttype": 42,
@@ -168,7 +168,7 @@ def fig4():
              "EB without Divvy vs counts": "EB  minus  historical crashes", "EB with Divvy vs counts": "EB + Divvy  minus  historical crashes",
              "shrinkage (EB vs SPF, with Divvy)": "EB + Divvy  minus  SPF + Divvy", "severity weighting": "EB + Divvy x KA share  minus  EB + Divvy",
              "EB with Divvy vs 4,000 ft grid": "EB + Divvy  minus  4,000 ft grid"}
-    fig, axes = plt.subplots(1, 4, figsize=(7.4, 3.6), sharey=True)
+    fig, axes = plt.subplots(1, 4, figsize=(7.4, 3.6), sharey=True, sharex=True)  # one common horizontal scale
     k = 0
     for site in ("intersections", "segments"):
         for ep in ("all", "KA"):
@@ -184,6 +184,11 @@ def fig4():
             ax.invert_yaxis() if k == 0 else None
             k += 1
     axes[0].set_yticks(range(len(order)), [names[o] for o in order], fontsize=7)
+    axes[0].set_xlim(-10, 45)
+    for ax in axes:
+        ax.set_xticks([0, 20, 40])
+        ax.grid(axis="x", color="#e3e3e3", lw=0.4)
+        ax.set_axisbelow(True)
     h, l = axes[0].get_legend_handles_labels()
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     fig.legend(h, l, loc="lower right", ncol=2, frameon=False, fontsize=7.5, bbox_to_anchor=(0.99, 0.0))

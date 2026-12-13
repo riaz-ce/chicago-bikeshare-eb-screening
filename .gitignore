@@ -20,3 +20,6 @@ outputs/*/maps/
 *.graphml
 *.png
 *.pdf
+
+# deposit bundle built by scripts/21_release_bundle.py (uploaded by the author, not tracked)
+release_v1.0/

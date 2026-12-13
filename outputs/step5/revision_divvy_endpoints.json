@@ -1,0 +1,43 @@
+{
+ "trips_2023": 5719877,
+ "kept_both_docks_1_180": 4232329,
+ "excluded_total": 1487548,
+ "excluded_missing_dock_only": 1316808,
+ "excluded_duration_only": 99494,
+ "excluded_both_reasons": 71246,
+ "missing_any_dock": 1388054,
+ "missing_both_docks": 417137,
+ "missing_dock_by_rideable_type": {
+  "electric_bike": 1380740,
+  "classic_bike": 5267,
+  "docked_bike": 2047
+ },
+ "missing_dock_missing_coords": 6874,
+ "latitude_precision": {
+  "start_without_dock": {
+   "n": 875848,
+   "share_le_2_decimals": 1.0,
+   "median_decimals": 2.0,
+   "distinct_coordinate_pairs": 731
+  },
+  "start_with_dock": {
+   "n": 4844029,
+   "share_le_2_decimals": 0.006180805275938687,
+   "median_decimals": 9.0,
+   "distinct_coordinate_pairs": 2038779
+  },
+  "end_without_dock": {
+   "n": 929343,
+   "share_le_2_decimals": 1.0,
+   "median_decimals": 2.0,
+   "distinct_coordinate_pairs": 893
+  },
+  "end_with_dock": {
+   "n": 4790534,
+   "share_le_2_decimals": 0.005741878892405632,
+   "median_decimals": 6.0,
+   "distinct_coordinate_pairs": 14769
+  }
+ },
+ "note": "0.01 degree of latitude is about 1.1 km (3,640 ft); of longitude at 41.9 N about 0.83 km."
+}

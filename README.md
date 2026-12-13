@@ -17,8 +17,12 @@ cd scripts
 ../.venv/bin/python 17_historical_validation.py   # main analysis: 31 Dec 2023 cutoff -> outputs/step5
 ../.venv/bin/python 17b_routing_sensitivity.py    # shortest-path routing sensitivity -> outputs/step5
 ../.venv/bin/python 19_revision_checks.py         # per-year scoring, list churn, zero-history interval,
-                                                  # Jan-Nov 2023 trips, pre-cutoff OSM links -> outputs/step5/revision_*
+                                                  # Jan-Nov 2023 trips, identifier-based link removal -> outputs/step5/revision_*
+../.venv/bin/python 19b_common_network.py         # common-site comparison, six-class coverage
+../.venv/bin/python 20_crash_flow.py              # crash-record flow (Table S1, Table 2), bootstrap blocks
+../.venv/bin/python 20b_divvy_endpoints.py        # 2023 Divvy endpoint exclusions and coordinate precision
 ../.venv/bin/python 18_aap_figures.py             # manuscript figures
+../.venv/bin/python 21_release_bundle.py          # deposit bundle release_v1.0/ with INPUT_MANIFEST.csv (local)
 ```
 
 Script 17 downloads nothing; it needs the twelve 2023 Divvy monthly files in `data/raw/divvy/`
@@ -26,8 +30,11 @@ Script 17 downloads nothing; it needs the twelve 2023 Divvy monthly files in `da
 
 | Manuscript item | Output file |
 |---|---|
-| Tables 2-5, S3-S9; Figs 3-4 | `outputs/step5/validation_historical.csv`, `step5_meta.json`, `capture_curves.csv`, `tie_audit.csv`, `radius_sensitivity.csv`, `routing_sensitivity.csv`, `vision_zero_descriptive.csv` |
-| Table S2, Fig. S1 | `outputs/step5/exposure_coverage.csv` |
+| Tables 2-5, S5-S13; Figs 3-4 | `outputs/step5/validation_historical.csv`, `step5_meta.json`, `capture_curves.csv`, `tie_audit.csv`, `radius_sensitivity.csv`, `routing_sensitivity.csv`, `vision_zero_descriptive.csv` |
+| Table S4, Fig. S1 | `outputs/step5/exposure_coverage.csv` |
+| §3.2, Table 2, Table S1 (crash flow); §4.6 blocks | `outputs/step5/revision_crash_flow.csv`, `revision_crash_flow.json` |
+| §3.4, Appendix B (Divvy endpoints) | `outputs/step5/revision_divvy_endpoints.json` |
+| Tables 5, S16, S17 (revision checks, common sites) | `outputs/step5/revision_*.csv`, `revision_common_network.csv` |
 | Appendix E (earlier analyses) | `outputs/step2/`, `outputs/step3/`, `outputs/step4/` |
 
 Optional: set `SOCRATA_APP_TOKEN` in the environment to raise the Chicago Data Portal rate limit.

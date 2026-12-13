@@ -1,0 +1,5 @@
+period,site,assigned,assigned_known_severity,unknown_severity,late_notified,short_segment_lt10ft,screening_eligible,eligible_known_severity,ka_assigned,ka_eligible
+holdout,junction,2931,2931,0,0,0,2931,2931,230,230
+holdout,segment,1912,1912,0,0,2,1910,1910,127,127
+training,junction,6619,6619,0,1,0,6618,6618,639,639
+training,segment,3847,3845,2,0,3,3844,3842,373,373

@@ -1,0 +1,196 @@
+{
+ "downloaded_records": 15360,
+ "geocoded_in_chicago": 15334,
+ "not_geocoded": 26,
+ "unassigned_beyond_snap": 25,
+ "assigned_total": 15309,
+ "assigned_known_severity": 15307,
+ "screening_eligible": 15303,
+ "screening_eligible_known_severity": 15301,
+ "check_vs_site_tables": {
+  "junction_training": [
+   6618,
+   6618.0
+  ],
+  "junction_holdout": [
+   2931,
+   2931.0
+  ],
+  "segment_training": [
+   3844,
+   3844.0
+  ],
+  "segment_holdout": [
+   1910,
+   1910.0
+  ],
+  "ka_junction_training": [
+   639,
+   639.0
+  ],
+  "ka_junction_holdout": [
+   230,
+   230.0
+  ],
+  "ka_segment_training": [
+   373,
+   373.0
+  ],
+  "ka_segment_holdout": [
+   127,
+   127.0
+  ]
+ },
+ "checks_pass": true,
+ "excluded_or_unknown_records": [
+  {
+   "crash_record_id": "46069e73b9c013863f3734e646e1bab6dfb757a311e7683a196614d138eb01a67224ca6e9f8b537a7a62133f96f01a9dad6d9d1efa2b579d935cd475850e139c",
+   "year": "2020",
+   "period": "training",
+   "site": "segment",
+   "kabco": "C",
+   "notified": "2020-10-16 23:45:00",
+   "late_notified": "False",
+   "short_segment": "True",
+   "known_sev": "True"
+  },
+  {
+   "crash_record_id": "4a64a337dc66fa7eee2ee90ad0d8e48070959b8bec2b8ea436b4c9a4fa98b5b0e6f9cafefdb321439798406baa89b46c6f979dcf61a8d5df57b9dd07ad8fb398",
+   "year": "2021",
+   "period": "training",
+   "site": "segment",
+   "kabco": "B",
+   "notified": "2021-09-23 13:07:00",
+   "late_notified": "False",
+   "short_segment": "True",
+   "known_sev": "True"
+  },
+  {
+   "crash_record_id": "1257acf63a0280e741c3041bbb7fefc1c63646b37141dde07986626bf4f79b8c2cfcbe79547d9e170d073d35534f796c1d460445fc611e3cd868048c4c40511f",
+   "year": "2023",
+   "period": "training",
+   "site": "junction",
+   "kabco": "O",
+   "notified": "2024-01-08 12:59:00",
+   "late_notified": "True",
+   "short_segment": "False",
+   "known_sev": "True"
+  },
+  {
+   "crash_record_id": "de93161a897f2d6cd609e4ca94ea975f0914b6f9850d56a39c474c39d38efcdbd7bebba2eebbba19761233f903cf707810b801701d2bb1bbfae2f0861b655057",
+   "year": "2024",
+   "period": "holdout",
+   "site": "segment",
+   "kabco": "O",
+   "notified": "2024-02-03 14:40:00",
+   "late_notified": "False",
+   "short_segment": "True",
+   "known_sev": "True"
+  },
+  {
+   "crash_record_id": "c6d670030c5afd5eb084ea774b9c5b2432b45aa945f2b4853ee2e6f2ce96a5a0becb4dccf92e70def316d77b8f65a09ea61fef03a2c82c8bfe627ef182555d35",
+   "year": "2024",
+   "period": "holdout",
+   "site": "segment",
+   "kabco": "B",
+   "notified": "2024-05-03 22:30:00",
+   "late_notified": "False",
+   "short_segment": "True",
+   "known_sev": "True"
+  },
+  {
+   "crash_record_id": "1f467a7409471328a26a2c76477dc52d7b3ce74df13b1d1a8ceef78b4b3a80131bf3efea87642e5805591c7dd73394f5e9993b7fdeb937dbe4c26331ab1ad7c0",
+   "year": "2019",
+   "period": "training",
+   "site": "segment",
+   "kabco": "B",
+   "notified": "2019-05-30 20:23:00",
+   "late_notified": "False",
+   "short_segment": "True",
+   "known_sev": "True"
+  },
+  {
+   "crash_record_id": "0031bad5ccb500c5824a66ac86108abd08e573a33664acd4df24a5b6e983efea2eb9b4f20c9cfee7816daa721b0ca0674bcbde3883861d28a3c568e7f01adb46",
+   "year": "2022",
+   "period": "training",
+   "site": "segment",
+   "kabco": NaN,
+   "notified": "2022-06-03 15:19:00",
+   "late_notified": "False",
+   "short_segment": "False",
+   "known_sev": "False"
+  },
+  {
+   "crash_record_id": "ac7965f8d17c2acd9f1a5ea207ff3d4151c9c62b1bed274b8228a0150fa031ca9fab44afc7a676c6bd9fb5de43d66759fc0d3723f2e52f3cd8ca89fe74d0efed",
+   "year": "2019",
+   "period": "training",
+   "site": "segment",
+   "kabco": NaN,
+   "notified": "2019-07-16 12:26:00",
+   "late_notified": "False",
+   "short_segment": "False",
+   "known_sev": "False"
+  }
+ ],
+ "overlap_late_and_unknown": 0,
+ "overlap_short_and_unknown": 0,
+ "overlap_short_and_late": 0,
+ "unassigned_known_severity": 25,
+ "unassigned_ka": 2,
+ "severity_source": {
+  "records": 15360,
+  "with_cyclist_person_record": 15360,
+  "first_crash_type_pedalcyclist": 15094,
+  "pedalcyclist_type_without_cyclist_record": 0,
+  "cyclist_record_other_crash_type": 266,
+  "kabco_missing_total": 2,
+  "kabco_missing_no_cyclist_record": 0,
+  "kabco_missing_with_cyclist_record": 2,
+  "cyclist_injury_class_values": {
+   "NONINCAPACITATING INJURY": 7670,
+   "NO INDICATION OF INJURY": 4474,
+   "REPORTED, NOT EVIDENT": 1985,
+   "INCAPACITATING INJURY": 1355,
+   "FATAL": 34,
+   "NaN": 2
+  }
+ },
+ "stage_by_period": {
+  "training": {
+   "downloaded": 10500,
+   "geocoded": 10480,
+   "not_geocoded": 20,
+   "unassigned": 14,
+   "assigned": 10466,
+   "assigned_known_severity": 10464,
+   "ka_geocoded": 1012,
+   "ka_assigned": 1012,
+   "unknown_severity_geocoded": 2
+  },
+  "holdout": {
+   "downloaded": 4860,
+   "geocoded": 4854,
+   "not_geocoded": 6,
+   "unassigned": 11,
+   "assigned": 4843,
+   "assigned_known_severity": 4843,
+   "ka_geocoded": 359,
+   "ka_assigned": 357,
+   "unknown_severity_geocoded": 0
+  }
+ },
+ "bootstrap_blocks": {
+  "segments": {
+   "sites": 95914,
+   "blocks": 147,
+   "blocks_without_holdout_crash": 33,
+   "median_sites_per_block": 709.0
+  },
+  "junctions": {
+   "sites": 28180,
+   "blocks": 145,
+   "blocks_without_holdout_crash": 17,
+   "median_sites_per_block": 205.0
+  }
+ }
+}
